@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T22:56:03.072Z",
+  "updated": "2026-12-01T22:56:53.169Z",
   "intro": {
     "title": "Tenant Portal",
     "text": "Everything for The Reserve's tenants in one place: what's happening on campus, amenities, forms and who to contact."
@@ -75,25 +75,6 @@
         {
           "label": "Menu",
           "url": "https://thereservebellevue.github.io/web/assets/tenant/dillettante-menu-july2021-mwj952zc.pdf"
-        }
-      ]
-    },
-    {
-      "name": "Fitness Classes with ZenRock",
-      "category": "Fitness & Wellness",
-      "status": "seasonal",
-      "note": "Fall series ended",
-      "hours": "Thursdays, 8:00 - 9:00 AM",
-      "text": "Complimentary classes for tenants at ZenRock Bellevue, rotating monthly: yoga, strength, core and cardio. RSVP by email.",
-      "image": "https://thereservebellevue.github.io/web/assets/tenant/web-21-mwj8br92.jpg",
-      "buttons": [
-        {
-          "label": "RSVP",
-          "url": "mailto:RSVP@talon-m.com"
-        },
-        {
-          "label": "ZenRock Bellevue",
-          "url": "https://zenrockfitness.com/bellevue/"
         }
       ]
     },
