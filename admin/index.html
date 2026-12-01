@@ -938,7 +938,7 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
   var $ = function (id) { return document.getElementById(id); };
   var state = { token: null, me: null, suites: [], buildings: [], status: {}, editing: null, publicBase: "", types: [], contacts: [] };
   var READY = "Reserve Ready Suite", CAMPUS = "Campus Availability";
-  var BACKEND_VERSION = "13";   // must match CONFIG.VERSION in Code.gs
+  var BACKEND_VERSION = "14";   // must match CONFIG.VERSION in Code.gs
   function PUBLIC_BASE() { return state.publicBase || "https://thereservebellevue.github.io/web/"; }
   var SKEY = "reserve-editor-session";
 
@@ -968,6 +968,8 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
       .catch(function () { throw new Error("Couldn't reach the server. Check your connection and try again."); })
       .then(function (j) {
         if (!j.ok) { if (j.auth) { signOut(true); } throw new Error(j.error || "Something went wrong."); }
+        // the server stretches the sign-in while the editor is used: keep this browser's copy of the end time in step
+        if (j.sessionExp && state.token) { var st = stored(); if (st && st.token === state.token && j.sessionExp - 60000 > st.exp) { st.exp = j.sessionExp - 60000; store(st); } }
         return j;
       });
   }
@@ -993,7 +995,7 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
     e.preventDefault(); var b = $("b-verify"); $("e-code").hidden = true; busy(b, true, "Checking…");
     api("verifyCode", { email: pendingEmail, code: $("code").value }).then(function (j) {
       state.token = j.token; state.me = j.user;
-      store({ token: j.token, me: j.user, exp: Date.now() + j.hours * 3600000 - 60000 });
+      store({ token: j.token, me: j.user, exp: (j.exp || Date.now() + j.hours * 3600000) - 60000 });
       startApp();
     }).catch(function (err) { $("e-code").textContent = err.message; $("e-code").hidden = false; $("code").select(); })
       .then(function () { busy(b, false); });
