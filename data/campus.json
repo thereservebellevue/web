@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T22:56:47.056Z",
+  "updated": "2026-12-01T22:59:43.121Z",
   "intro": {
     "title": "Explore the Campus",
     "text": "Click a building or anything in the map key to learn more."
@@ -130,7 +130,7 @@
       "image": "",
       "show": true,
       "clickable": true,
-      "name": "Bellefield",
+      "name": "Bellevue Courthouse",
       "address": "1309 114th Ave SE",
       "rsf": "",
       "building": 6
@@ -210,7 +210,7 @@
       "image": "",
       "show": true,
       "clickable": true,
-      "name": "Edifects",
+      "name": "Edifecs",
       "address": "1756 114th Ave SE",
       "rsf": "",
       "building": 14
@@ -220,7 +220,7 @@
       "image": "",
       "show": true,
       "clickable": true,
-      "name": "Aspen",
+      "name": "Aspenwood",
       "address": "1800 114th Ave SE",
       "rsf": "",
       "building": 15
