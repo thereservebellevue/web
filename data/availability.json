@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-01T22:56:44.818Z",
+  "updated": "2026-12-01T22:59:41.488Z",
   "buildings": {
     "1": "Gateway 112",
     "2": "Primrose",
     "3": "Cypress",
     "4": "Rogers",
     "5": "Madrona",
-    "6": "Bellefield",
+    "6": "Bellevue Courthouse",
     "7": "Cedar",
     "8": "Conifer",
     "9": "Metropolitan Market",
@@ -14,8 +14,8 @@
     "11": "Arbor",
     "12": "Maplewood",
     "13": "Woodridge",
-    "14": "Edifects",
-    "15": "Aspen"
+    "14": "Edifecs",
+    "15": "Aspenwood"
   },
   "addresses": {
     "1": "11201 SE 8th St",
