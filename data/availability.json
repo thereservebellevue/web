@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-20T00:08:10.454Z",
+  "updated": "2026-12-01T01:30:31.466Z",
   "buildings": {
     "1": "Gateway 112",
     "2": "Primrose",
@@ -427,6 +427,19 @@
       "floorplan": "https://thereservebellevue.github.io/web/assets/floorplans/woodridge-219-new-3x-mw9myi8g.png",
       "pdf": "https://thereservebellevue.github.io/web/assets/pdfs/The-Reserve-Woodridge-Suite-219.pdf?v=mwj9s92m",
       "keyplan": "https://thereservebellevue.github.io/web/assets/floorplans/keyplan-woodridge-219-sm-3x-mw9mypae.png",
+      "north": "89",
+      "matterport": ""
+    },
+    {
+      "building": 13,
+      "suite": "100",
+      "sf": 17090,
+      "floor": "1",
+      "type": "Campus Availability",
+      "ready": false,
+      "floorplan": "https://thereservebellevue.github.io/web/assets/floorplans/suite100reserve-mwvek5wg.png",
+      "pdf": "https://thereservebellevue.github.io/web/assets/pdfs/The-Reserve-Woodridge-Suite-100.pdf?v=mwveljfp",
+      "keyplan": "https://thereservebellevue.github.io/web/assets/floorplans/keyplan-suite100reserve-mwvekmxs.png",
       "north": "89",
       "matterport": ""
     }
