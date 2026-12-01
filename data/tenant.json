@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T01:30:36.405Z",
+  "updated": "2026-12-01T22:11:16.244Z",
   "intro": {
     "title": "Tenant Portal",
     "text": "Everything for The Reserve's tenants in one place: what's happening on campus, amenities, forms and who to contact."
@@ -37,13 +37,10 @@
       "repeat": {
         "every": "week",
         "days": [
-          1,
           2,
-          3,
-          4,
-          5
+          3
         ],
-        "until": ""
+        "until": "2027-01-08"
       }
     }
   ],
@@ -246,7 +243,7 @@
   "effect": {
     "on": true,
     "introSeconds": 3,
-    "override": "winter",
-    "overrideUntil": "2027-02-28"
+    "override": "",
+    "overrideUntil": ""
   }
 }
