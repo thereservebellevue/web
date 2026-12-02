@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T18:00:36.321Z",
+  "updated": "2026-12-02T18:44:48.717Z",
   "intro": {
     "title": "Tenant Portal",
     "text": "Everything for The Reserve's tenants in one place: what's happening on campus, amenities, forms and who to contact."
@@ -107,11 +107,11 @@
       "link": "",
       "linkLabel": "",
       "status": "approved",
-      "image": "",
+      "image": "https://thereservebellevue.github.io/web/assets/tenant/holiday-jazz-mx6h4hyz.jpg",
       "flyer": "",
-      "rsvp": false,
-      "cap": "",
-      "rsvpUntil": "",
+      "rsvp": true,
+      "cap": 45,
+      "rsvpUntil": "2026-12-11",
       "waitOnly": false,
       "page": "https://thereservebellevue.github.io/web/events/candlelight-jazz-and-holiday-sweets-2026-12-17/"
     }
