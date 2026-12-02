@@ -96,7 +96,8 @@
     function showForm(prefill, note) {
       prefill = prefill || stored("reserve-rsvp-me") || {};
       var s = status || {}, sub = [];
-      if (s.full) sub.push("This event is full. Join the waitlist and you'll move up automatically if a spot opens.");
+      if (s.waitOnly) sub.push("This event is full. Join the waitlist and we'll email you if a spot opens up.");
+      else if (s.full) sub.push("This event is full. Join the waitlist and you'll move up automatically if a spot opens.");
       else if (s.spotsLeft != null) sub.push(s.spotsLeft + (s.spotsLeft === 1 ? " spot" : " spots") + " left.");
       if (ev.rsvpUntil) sub.push("RSVPs close " + shortDate(ev.rsvpUntil) + ".");
       var f = el("form", "rsv-form"); f.noValidate = true;
@@ -106,14 +107,14 @@
       for (var i = 1; i <= ((s.maxParty) || 10); i++) party.appendChild(new Option(i === 1 ? "Just me" : i + " people", i));
       if (prefill.party) party.value = prefill.party;
       var company = input("text", "company", 80, "organization"), suite = input("text", "suite", 20);
-      company.value = prefill.company || ""; suite.value = prefill.suite || "";
+      company.value = prefill.company || ""; suite.value = prefill.suite || ""; company.required = suite.required = true;
       var note2 = el("textarea"); note2.name = "note"; note2.maxLength = 300; note2.rows = 2;
       var trap = input("text", "website", 80); trap.tabIndex = -1; trap.autocomplete = "off";    // left empty by people, filled by robots
       var trapW = el("div", "rsv-trap"); trapW.setAttribute("aria-hidden", "true"); trapW.appendChild(trap);
       f.appendChild(field("Name *", name)); f.appendChild(field("Email *", email));
       var partyF = field("Party size", party, "Including you."), partyHint = partyF.querySelector("small");
       f.appendChild(partyF);
-      var two = el("div", "rsv-two"); two.appendChild(field("Company (optional)", company)); two.appendChild(field("Suite (optional)", suite)); f.appendChild(two);
+      var two = el("div", "rsv-two"); two.appendChild(field("Company *", company, "Or the tenant you're visiting.")); two.appendChild(field("Suite *", suite)); f.appendChild(two);
       f.appendChild(field("Note (optional)", note2)); f.appendChild(trapW);
       var err = el("p", "rsv-err"); err.hidden = true; err.setAttribute("role", "alert");
       var go = el("button", "rsv-btn rsv-solid", s.full ? "Join the waitlist" : "RSVP"); go.type = "submit";
@@ -132,6 +133,8 @@
         e.preventDefault(); err.hidden = true;
         if (!name.value.trim()) { err.textContent = "Please add your name."; err.hidden = false; name.focus(); return; }
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value.trim())) { err.textContent = "Please enter a valid email address."; err.hidden = false; email.focus(); return; }
+        if (!company.value.trim()) { err.textContent = "Please add your company (or the tenant you're visiting)."; err.hidden = false; company.focus(); return; }
+        if (!suite.value.trim()) { err.textContent = "Please add your suite number."; err.hidden = false; suite.focus(); return; }
         go.disabled = true; go.textContent = "Sending\u2026";
         var me = { name: name.value.trim(), email: email.value.trim(), party: +party.value, company: company.value.trim(), suite: suite.value.trim() };
         call(api, "rsvp", Object.assign({ eventId: ev.id, note: note2.value, website: trap.value }, me)).then(function (j) {
@@ -159,7 +162,7 @@
       var going = r.status === "going";
       nodes.push(head(going ? "You're going!" : "You're on the waitlist",
         going ? (r.party > 1 ? "Party of " + r.party + ". " : "") + (r.already ? "We updated your RSVP. " : "") + "See you there." + (showCal ? "" : " Use the buttons above to add it to your calendar.")
-              : (r.position ? "You're number " + r.position + " in line. " : "") + "If a spot opens up, you'll move up automatically and we'll email you."));
+              : (r.position ? "You're number " + r.position + " in line. " : "") + (status && status.waitOnly ? "If a spot opens up, we'll email you." : "If a spot opens up, you'll move up automatically and we'll email you.")));
       if (going && showCal) { nodes.push(el("div", "rsv-lbl", "Add it to your calendar")); nodes.push(calButtons(ev, page)); }
       var acts = el("div", "rsv-acts");
       var mail = el("button", "rsv-link", "Email me a confirmation"); mail.type = "button";
