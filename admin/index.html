@@ -206,6 +206,71 @@
   table.tpl tr.past td:not(.act) { color: var(--muted); }
   .flag { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .075em; text-transform: uppercase; padding: 2px 7px; border: 1px solid; margin-left: 8px; vertical-align: 1px; }
   .flag.warn { color: var(--warn); } .flag.ok { color: var(--ok); } .flag.mut { color: var(--muted); border-color: var(--line); }
+  /* ---------- events: pictures, RSVPs, reports ---------- */
+  .flag.gold { color: var(--gold-dark); border-color: var(--gold); background: #f4ecdc; }
+  table.tpl td.c-f .thumb { cursor: default; }
+  .imgrow .pv.tall { width: 120px; height: 120px; }
+  .imgrow .pv.tall img { object-fit: contain; }
+  .fl-line { margin: 8px 0 2px; font-size: 14px; }
+  .fl-line a { color: var(--gold-dark); }
+  .dep { border-left: 3px solid var(--gold); padding: 10px 0 2px 14px; margin: -6px 0 16px; background: rgba(163,144,104,.06); }
+  .dep.off { opacity: .45; pointer-events: none; }
+  .ev-acts { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 4px; }
+  .dialog.wide { max-width: 980px; }
+  .rv-meta { margin: -6px 0 12px; color: var(--muted); font-size: 14px; }
+  .rv-link { display: flex; gap: 8px; margin-bottom: 14px; }
+  .rv-link input { flex: 1; min-width: 0; font-size: 13px; color: var(--muted); }
+  .rv-link .btn { padding: 9px 12px; white-space: nowrap; text-decoration: none; }
+  .rv-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 16px; }
+  .rv-sum > div { background: #fff; padding: 12px 14px; }
+  .rv-sum b { display: block; font-size: 26px; line-height: 1.1; }
+  .rv-sum span { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .075em; text-transform: uppercase; color: var(--gold-dark); margin-top: 2px; }
+  .rv-sum small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .rv-tools { display: flex; justify-content: space-between; gap: 10px 18px; flex-wrap: wrap; align-items: center; }
+  .rv-grp { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .rv-grp .btn { padding: 9px 13px; font-size: 11.5px; }
+  .rv-grp .btn.on { background: var(--gold); border-color: var(--gold); color: #fff; }
+  .rv-scope { width: auto !important; padding: 8px 10px !important; }
+  .flab { font-size: 11.5px; font-weight: 700; letter-spacing: .075em; text-transform: uppercase; color: var(--gold-dark); }
+  .rv-note { margin: 8px 0 14px; }
+  .rv-add { background: #fff; border: 1px solid var(--line); padding: 14px 16px 6px; margin-bottom: 14px; }
+  .rv-addgrid { display: grid; grid-template-columns: 2fr 2fr 90px 1.5fr 100px; gap: 0 10px; }
+  .rv-search { margin-bottom: 10px; }
+  .rv-list { background: #fff; border: 1px solid var(--line); }
+  .rv-row { display: grid; grid-template-columns: 112px minmax(0, 1fr) 170px 70px; gap: 12px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .rv-row:last-of-type { border-bottom: 0; }
+  .rv-row.st-waitlist { background: #faf6ee; }
+  .rv-row.st-cancelled { opacity: .55; }
+  .rv-row.came .rv-ci label { color: var(--ok); }
+  .rv-ci { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .rv-ci label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+  .rv-ci input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--ok); }
+  .rv-ci .rv-came { width: 54px !important; padding: 5px 6px !important; }
+  .rv-ci small { color: var(--muted); font-size: 12px; }
+  .rv-who b { display: block; }
+  .rv-who span, .rv-who .rv-email { display: block; font-size: 13px; color: var(--muted); }
+  .rv-who .rv-email { color: var(--gold-dark); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rv-who .rv-n { font-style: italic; }
+  .rv-st select { padding: 7px 8px; font-size: 14px; }
+  .rv-st small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  .rv-act { text-align: right; }
+  .rv-more { display: block; margin: 10px 12px; }
+  .rv-list.door .rv-row { grid-template-columns: 150px minmax(0, 1fr); padding: 14px 14px; }
+  .rv-list.door .rv-ci label { font-size: 14px; }
+  .rv-list.door .rv-ci input[type=checkbox] { width: 28px; height: 28px; }
+  .rv-list.door .rv-who b { font-size: 17px; }
+  .rv-sum.rep b { font-size: 30px; }
+  table.grid.rep td.rk { width: 1%; color: var(--gold-dark); font-weight: 700; }
+  table.grid.rep .sub2 { display: block; color: var(--muted); font-size: 12px; }
+  .rep-other { margin: 0 0 14px; padding-left: 18px; font-size: 14px; }
+  .rep-other li { margin: 4px 0; }
+  @media (max-width: 720px) {
+    .rv-row { grid-template-columns: 1fr; gap: 6px; }
+    .rv-list.door .rv-row { grid-template-columns: 1fr; }
+    .rv-act { text-align: left; }
+    .rv-addgrid { grid-template-columns: 1fr 1fr; }
+    .rv-link { flex-wrap: wrap; }
+  }
   .st-open { color: var(--ok); } .st-seasonal { color: var(--gold-dark); } .st-closed { color: var(--warn); } .st-soon { color: var(--ink); }
   .tp-form { background: var(--paper); padding: 20px 22px 6px; max-width: 760px; }
   .tp-form h3 { margin: 4px 0 14px; font-size: 14px; text-transform: uppercase; letter-spacing: .075em; }
@@ -576,6 +641,14 @@
 </div>
 
 <!-- tenant portal item dialog (fields are built by the script) -->
+<!-- RSVPs for one event (Tenant Portal > Events > RSVPs) -->
+<div class="scrim" id="dlg-rsvp" hidden>
+  <div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="rv-title">
+    <div class="toolbar" style="margin-bottom:8px"><h3 id="rv-title" style="margin:0">RSVPs</h3><button type="button" class="btn ghost" data-close>Close</button></div>
+    <div id="rv-body"></div>
+  </div>
+</div>
+
 <div class="scrim" id="dlg-tp" hidden>
   <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="tp-title" style="max-width:620px">
     <h3 id="tp-title">Edit</h3>
@@ -938,7 +1011,7 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
   var $ = function (id) { return document.getElementById(id); };
   var state = { token: null, me: null, suites: [], buildings: [], status: {}, editing: null, publicBase: "", types: [], contacts: [] };
   var READY = "Reserve Ready Suite", CAMPUS = "Campus Availability";
-  var BACKEND_VERSION = "14";   // must match CONFIG.VERSION in Code.gs
+  var BACKEND_VERSION = "15";   // must match CONFIG.VERSION in Code.gs
   function PUBLIC_BASE() { return state.publicBase || "https://thereservebellevue.github.io/web/"; }
   var SKEY = "reserve-editor-session";
 
@@ -1017,6 +1090,7 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
       state.suites = j.suites; state.buildings = j.buildings; state.status = j.status; state.publicBase = j.publicBase;
       if (j.me) { state.me = j.me; var st = stored(); if (st) { st.me = j.me; store(st); } showMe(); }
       state.types = j.types || [CAMPUS, READY]; state.contacts = j.contacts || []; state.campus = j.campus || []; state.tenant = j.tenant || null;
+      state.rsvpCounts = j.rsvpCounts || {}; state.eventPageBase = j.eventPageBase || "";
       $("ver-banner").hidden = String(j.version || "") === BACKEND_VERSION;
       fillBuildingSelects(); fillTypeSelects(); renderRows(); renderStatus(); renderBuildings(); renderContacts(); renderCampus(); renderTenant();
     }).catch(function (err) { toast(err.message, true); });
@@ -1390,7 +1464,7 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
   /* ---------- publish ---------- */
   $("b-publish").addEventListener("click", function () {
     var b = $("b-publish"); busy(b, true, "Publishing…");
-    api("publish").then(function (j) { state.status = j.status; renderStatus(); toast("Published " + j.count + " suites, the campus map and the tenant portal. The website updates within about a minute."); })
+    api("publish").then(function (j) { state.status = j.status; renderStatus(); toast("Published " + j.count + " suites, the campus map and the tenant portal" + (j.eventPages ? ", plus " + j.eventPages + " event page" + (j.eventPages === 1 ? "" : "s") : "") + ". The website updates within about a minute."); })
       .catch(function (err) { toast(err.message, true); }).then(function () { busy(b, false); renderStatus(); });
   });
 
@@ -1803,7 +1877,11 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
       { k: "text", l: "Description", t: "long", max: 800 },
       { k: "repeatDays", l: "Repeats every week on (optional)", t: "days" },
       { k: "repeatUntil", l: "Repeat until (optional)", t: "date", hint: "Leave blank to repeat with no end date." },
-      { k: "link", l: "Link or PDF (optional)", t: "link" }, { k: "linkLabel", l: "Link text", t: "text", max: 30, ph: "More info" }] },
+      { k: "link", l: "Link or PDF (optional)", t: "link" }, { k: "linkLabel", l: "Link text", t: "text", max: 30, ph: "More info" },
+      { k: "image", l: "Picture or flyer (optional)", t: "flyer" },
+      { k: "rsvp", l: "Collect RSVPs (one-time events only)", t: "flag" },
+      { k: "cap", l: "Limit (optional)", t: "num", half: 1, dep: "rsvp", ph: "e.g. 60", hint: "Total people, counting party size. Past the limit, people join a waitlist and move up automatically." },
+      { k: "rsvpUntil", l: "RSVPs close (optional)", t: "date", half: 1, dep: "rsvp", hint: "Last day to RSVP. Blank = until the event." }] },
     amenities: { label: "Amenities", one: "amenity", order: true, fields: [
       { k: "name", l: "Name", t: "text", max: 60, req: 1 },
       { k: "category", l: "Category (filter button on the page)", t: "text", max: 40, list: ["Food & Drink", "Fitness & Wellness", "Outdoors", "Meeting Space", "Services"] },
@@ -1821,7 +1899,7 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
       { k: "name", l: "Name", t: "text", max: 60, req: 1 }, { k: "role", l: "Role / what to contact them about", t: "text", max: 80 },
       { k: "phone", l: "Phone", t: "text", max: 30, half: 1 }, { k: "email", l: "Email", t: "email", half: 1 }, { k: "address", l: "Address", t: "text", max: 120 }] }
   };
-  var TP_TABS = [["settings", "Intro + Connect"], ["announcements"], ["events"], ["amenities"], ["documents"], ["contacts"], ["effect", "Seasonal effect"]];
+  var TP_TABS = [["settings", "Intro + Connect"], ["announcements"], ["events"], ["amenities"], ["documents"], ["contacts"], ["effect", "Seasonal effect"], ["reports", "Event reports"]];
   var tpView = "events", tpEditing = null, tpList = null, tpShowPast = false;
   var DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   function todayStr() { var t = new Date(); return t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2); }
@@ -1839,13 +1917,14 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
     TP_TABS.forEach(function (t) {
       var key = t[0], b = el("button"); b.type = "button"; b.setAttribute("aria-pressed", key === tpView);
       b.appendChild(document.createTextNode(t[1] || TP_DEF[key].label));
-      if (key !== "settings" && key !== "effect") b.appendChild(el("span", "n", " (" + (state.tenant[key] || []).length + ")"));
+      if (key !== "settings" && key !== "effect" && key !== "reports") b.appendChild(el("span", "n", " (" + (state.tenant[key] || []).length + ")"));
       b.addEventListener("click", function () { tpView = key; renderTenant(); });
       sub.appendChild(b);
     });
     var pane = $("tp-pane"); pane.innerHTML = "";
     if (tpView === "settings") return renderTpSettings(pane);
     if (tpView === "effect") return renderTpEffect(pane);
+    if (tpView === "reports") return renderTpReports(pane);
     var def = TP_DEF[tpView], list = (state.tenant[tpView] || []).slice(), key = tpView, now = todayStr();
     var bar = el("div", "toolbar");
     var add = el("button", "btn", "+ Add " + def.one); add.type = "button"; add.addEventListener("click", function () { editTp(key, null); });
@@ -1868,6 +1947,12 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
       if (key === "events" && tpLast(it) < now) tr.className = "past";
       if (key === "announcements" && it.until && it.until < now) tr.className = "past";
       if (key === "amenities" && !it.show) tr.className = "off";
+      if (key === "events") {
+        var tfe = el("td", "c-f");
+        if (it.image) { var the = el("span", "thumb"); var ime = new Image(); ime.src = planData[imgBase(it.image)] || imgBase(it.image); ime.alt = ""; ime.onerror = function () { the.textContent = "Processing…"; }; the.appendChild(ime); tfe.appendChild(the); }
+        else tfe.appendChild(el("span", "thumb ph", "No picture"));
+        tr.appendChild(tfe);
+      }
       if (key === "amenities") {
         var tf = el("td", "c-f");
         if (it.image) { var th = el("span", "thumb"); var im = new Image(); im.src = planData[imgBase(it.image)] || it.image; im.alt = ""; im.onerror = function () { th.textContent = "Processing…"; }; th.appendChild(im); tf.appendChild(th); }
@@ -1882,6 +1967,12 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
         sub2 = (it.repeatDays ? (/^(Weekdays|Weekends|Every day)$/.test(dt) ? dt : "Every " + dt) + (it.repeatUntil ? " until " + niceDate(it.repeatUntil) : "") + " (from " + niceDate(it.date) + ")" : niceDate(it.date)) +
           " · " + (it.start ? t12(it.start) + (it.end ? " – " + t12(it.end) : "") : "All day") + (it.location ? " · " + it.location : "");
         if (tpLast(it) < now) flag = ["Past", "mut"]; else if (it.status === "pending") flag = ["Pending", "warn"]; else if (it.repeatDays) flag = ["Repeats", "ok"];
+        var rc = rvCounts(it.id);
+        if (it.rsvp || rc) {
+          var rtxt = "RSVPs" + (rc ? ": " + rc.goingHead + " going" + (it.cap ? " of " + it.cap : "") + (rc.waitHead ? " \u00b7 " + rc.waitHead + " waitlist" : "") + (rc.attended ? " \u00b7 " + rc.attended + " came" : "") : (it.cap ? ": limit " + it.cap : ": none yet"));
+          b.appendChild(el("span", "flag gold", rtxt));
+        }
+        if (it.flyer) b.appendChild(el("span", "flag mut", "PDF flyer"));
       } else if (key === "announcements") {
         sub2 = it.text || "";
         if (it.until && it.until < now) flag = ["Ended " + niceDate(it.until), "mut"];
@@ -1909,6 +2000,12 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
       var be = el("button", "link", "Edit"); be.type = "button"; be.addEventListener("click", function () { editTp(key, it); });
       var bd = el("button", "link del", "Delete"); bd.type = "button"; bd.addEventListener("click", function () { tpDelete(key, it); });
       ta.appendChild(be); ta.appendChild(bd); tr.appendChild(ta);
+      if (key === "events" && (it.rsvp || rvCounts(it.id) || it.slug)) {
+        var ea = el("div", "ev-acts");
+        if (it.rsvp || rvCounts(it.id)) { var br = el("button", "link", "RSVPs"); br.type = "button"; br.addEventListener("click", function () { openRsvps(it); }); ea.appendChild(br); }
+        if (it.slug) { var bl = el("button", "link", "Copy link"); bl.type = "button"; bl.addEventListener("click", function () { copyText(eventLink(it), "Event link copied. (The page goes live at the next Publish.)"); }); ea.appendChild(bl); }
+        tn.appendChild(ea);
+      }
       tb.appendChild(tr);
     });
     pane.appendChild(tbl);
@@ -2010,9 +2107,14 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
     var box = $("tp-fields"); box.innerHTML = "";
     var row = null;
     def.fields.forEach(function (f) {
-      var val = it ? it[f.k] : (f.k === "status" ? (f.opts ? f.opts[0][0] : "") : f.t === "yesno" ? true : "");
+      var val = it ? it[f.k] : (f.k === "status" ? (f.opts ? f.opts[0][0] : "") : f.t === "yesno" ? true : f.t === "flag" ? false : "");
       var wrap;
-      if (f.t === "yesno") {
+      if (f.t === "flag") {
+        wrap = el("label", "switch"); var cf = el("input"); cf.type = "checkbox"; cf.checked = val === true; cf.dataset.k = f.k; cf.dataset.t = "flag";
+        wrap.appendChild(cf); wrap.appendChild(document.createTextNode(" " + f.l));
+      } else if (f.t === "flyer") {
+        wrap = flyerField(f, it);
+      } else if (f.t === "yesno") {
         wrap = el("label", "switch"); var c = el("input"); c.type = "checkbox"; c.checked = val !== false; c.dataset.k = f.k; c.dataset.t = "yesno";
         wrap.appendChild(c); wrap.appendChild(document.createTextNode(" " + f.l));
       } else if (f.t === "buttons") {
@@ -2055,7 +2157,7 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
         else if (f.t === "choice") { inp = el("select"); f.opts.forEach(function (o) { inp.appendChild(new Option(o[1], o[0])); }); }
         else if (f.t === "days") { inp = daysInput(val || ""); }
         else if (f.t === "link") { inp = linkInput(f.k, val || ""); }
-        else { inp = el("input"); inp.type = f.t === "date" ? "date" : f.t === "time" ? "time" : f.t === "email" ? "email" : "text"; }
+        else { inp = el("input"); inp.type = f.t === "date" ? "date" : f.t === "time" ? "time" : f.t === "email" ? "email" : f.t === "num" ? "number" : "text"; if (f.t === "num") { inp.min = 1; inp.step = 1; } }
         if (f.t !== "days" && f.t !== "link") {
           inp.dataset.k = f.k; inp.value = val || ""; if (f.max) inp.maxLength = f.max; if (f.ph) inp.placeholder = f.ph;
           if (f.t === "time") inp.step = 300;
@@ -2064,9 +2166,25 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
         wrap.appendChild(inp);
         if (f.hint) wrap.appendChild(el("div", "hint", f.hint));
       }
-      if (f.half) { if (!row) { row = el("div", "two"); box.appendChild(row); } row.appendChild(wrap); if (row.children.length === 2) row = null; }
-      else { row = null; box.appendChild(wrap); }
+      var target = box;
+      if (f.dep) { target = box.querySelector('.dep[data-dep="' + f.dep + '"]'); if (!target) { target = el("div", "dep"); target.dataset.dep = f.dep; box.appendChild(target); row = null; } }
+      if (f.half) { if (!row || row.parentNode !== target) { row = el("div", "two"); target.appendChild(row); } row.appendChild(wrap); if (row.children.length === 2) row = null; }
+      else { row = null; target.appendChild(wrap); }
     });
+    if (key === "events") {                    // RSVP settings show when "Collect RSVPs" is on; RSVPs are for one-time events
+      var rs = box.querySelector('[data-k="rsvp"]'), dep = box.querySelector('.dep[data-dep="rsvp"]'), days = box.querySelector('[data-t="days"]');
+      var why = el("div", "hint"); rs.parentNode.appendChild(why);
+      var syncRsvp = function () {
+        var repeats = days && days.querySelectorAll("input:checked").length > 0;
+        rs.disabled = repeats && !rs.checked;
+        why.textContent = repeats ? (rs.checked ? "RSVPs only work for one-time events: turn off the weekly repeat or RSVPs before saving." : "RSVPs are for one-time events (this one repeats weekly).") : "";
+        dep.hidden = !rs.checked;
+      };
+      rs.addEventListener("change", syncRsvp); if (days) days.addEventListener("change", syncRsvp);
+      days && days.querySelectorAll("button").forEach(function (x) { x.addEventListener("click", function () { setTimeout(syncRsvp, 0); }); });
+      syncRsvp();
+      if (it && it.slug) { var pl = el("p", "hint"); pl.style.marginTop = "-6px"; pl.appendChild(document.createTextNode("Event page: ")); var pa = el("a", null, eventLink(it)); pa.href = eventLink(it); pa.target = "_blank"; pa.rel = "noopener"; pl.appendChild(pa); box.appendChild(pl); }
+    }
     $("e-tp").hidden = true; open("dlg-tp");
   }
   function linkInput(k, val) {
@@ -2113,17 +2231,346 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
     var item = { id: tpEditing.id }, box = $("tp-fields");
     box.querySelectorAll("[data-k]").forEach(function (x) {
       if (x.dataset.t === "days") item[x.dataset.k] = Array.prototype.filter.call(x.querySelectorAll("input"), function (c) { return c.checked; }).map(function (c) { return c.value; }).join(",");
-      else if (x.dataset.t === "yesno") item[x.dataset.k] = x.checked;
+      else if (x.dataset.t === "yesno" || x.dataset.t === "flag") item[x.dataset.k] = x.checked;
       else item[x.dataset.k] = x.value;
     });
     var b = $("b-save-tp"); $("e-tp").hidden = true; busy(b, true, "Saving…");
     var key = tpEditing.key;
     api("tpSave", { list: key, item: item }).then(function (j) {
-      state.tenant[key] = j.list; state.status = j.status; renderTenant(); renderStatus(); close("dlg-tp");
-      toast("Saved. Click Publish when you're ready for it to go live.");
+      state.tenant[key] = j.list; state.status = j.status; if (j.rsvpCounts) state.rsvpCounts = j.rsvpCounts; renderTenant(); renderStatus(); close("dlg-tp");
+      toast(key === "events" && item.rsvp && !tpEditing.id ? "Saved. Publish to put it on the website; then use \u201cCopy link\u201d to share its page." : "Saved. Click Publish when you're ready for it to go live.");
     }).catch(function (err) { $("e-tp").textContent = err.message; $("e-tp").hidden = false; })
       .then(function () { busy(b, false); });
   });
+
+  /* ---------- EVENT RSVPs (panel per event) ---------- */
+  var rv = { eventId: null, data: null, door: false, showCancelled: false, q: "", scope: "going" };
+  function rvCounts(id) { return (state.rsvpCounts || {})[id] || null; }
+  function eventLink(it) { return it.slug ? (state.eventPageBase || PUBLIC_BASE() + "events/") + it.slug + "/" : ""; }
+  function copyText(t, ok) {
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast(ok || "Copied."); })
+      .catch(function () { prompt("Copy this:", t); });
+  }
+  function openRsvps(it) {
+    rv = { eventId: it.id, data: null, door: false, showCancelled: false, q: "", scope: "going", title: it.title };
+    $("rv-body").innerHTML = '<p class="hint">Loading…</p>'; $("rv-title").textContent = it.title; open("dlg-rsvp");
+    api("rsvpList", { eventId: it.id }).then(rvShow).catch(function (err) { $("rv-body").innerHTML = ""; toast(err.message, true); });
+  }
+  function rvShow(j) {
+    rv.data = j;
+    if (!state.rsvpCounts) state.rsvpCounts = {};
+    state.rsvpCounts[j.eventId] = j.counts;
+    rvRender(); if (tpView === "events") renderTenant();
+  }
+  function rvCall(action, data) {
+    return api(action, data).then(rvShow).catch(function (err) { toast(err.message, true); rvRender(); });
+  }
+  function rvPick(scope) {
+    return (rv.data.rsvps || []).filter(function (r) {
+      if (scope === "going") return r.status === "going";
+      if (scope === "waitlist") return r.status === "waitlist";
+      if (scope === "checked") return r.status !== "cancelled" && r.attended !== "" && r.attended > 0;
+      return r.status !== "cancelled";
+    });
+  }
+  function rvEmails(scope) {
+    var seen = {}, out = [];
+    rvPick(scope).forEach(function (r) { var e = (r.email || "").trim().toLowerCase(); if (e && !seen[e]) { seen[e] = 1; out.push(e); } });
+    return out;
+  }
+  function rvCsv() {
+    var ev = rv.data.event || {}, rows = [["Name", "Email", "Party Size", "Company", "Suite", "Note", "Status", "Waitlist #", "Checked In (people)", "RSVP'd"]];
+    (rv.data.rsvps || []).forEach(function (r) {
+      rows.push([r.name, r.email, r.party, r.company, r.suite, r.note, { going: "Going", waitlist: "Waitlist", cancelled: "Cancelled" }[r.status],
+        r.position || "", r.attended === "" ? "" : r.attended, r.created ? new Date(r.created).toLocaleString("en-US") : ""]);
+    });
+    var csv = rows.map(function (r) { return r.map(function (v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(","); }).join("\r\n");
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv" }));
+    a.download = "RSVPs - " + (ev.title || "event").replace(/[\\/:*?"<>|]+/g, "") + " " + (ev.date || "") + ".csv";
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function rvRender() {
+    var j = rv.data, body = $("rv-body"); if (!j) return;
+    body.innerHTML = "";
+    var ev = j.event || {}, c = j.counts || {}, cap = Number(ev.cap) || 0;
+    $("rv-title").textContent = ev.title || rv.title || "RSVPs";
+    var meta = el("p", "rv-meta", ev.date ? niceDate(ev.date) + " · " + (ev.start ? t12(ev.start) + (ev.end ? " – " + t12(ev.end) : "") : "All day") + (ev.location ? " · " + ev.location : "") : "This event was deleted.");
+    body.appendChild(meta);
+    if (ev.page) {
+      var lr = el("div", "rv-link"), inp = el("input"); inp.type = "text"; inp.readOnly = true; inp.value = ev.page;
+      inp.addEventListener("focus", function () { inp.select(); });
+      var cp = el("button", "btn ghost", "Copy link"); cp.type = "button"; cp.addEventListener("click", function () { copyText(ev.page, "Event link copied. (It works after the next Publish.)"); });
+      var op = el("a", "btn ghost", "Open page"); op.href = ev.page; op.target = "_blank"; op.rel = "noopener";
+      lr.appendChild(inp); lr.appendChild(cp); lr.appendChild(op); body.appendChild(lr);
+    }
+    if (ev.rsvp === false) body.appendChild(el("p", "hint", "RSVPs are turned off for this event, so the form doesn't show on the website. The list below is kept."));
+    // summary
+    var sum = el("div", "rv-sum");
+    function stat(n, l, sub) { var d = el("div"); d.appendChild(el("b", null, n)); d.appendChild(el("span", null, l)); if (sub) d.appendChild(el("small", null, sub)); sum.appendChild(d); }
+    stat(c.goingHead || 0, "Going", (c.going || 0) + " RSVP" + (c.going === 1 ? "" : "s") + (cap ? " · limit " + cap : ""));
+    if (cap) stat(Math.max(0, cap - (c.goingHead || 0)), "Spots left");
+    stat(c.waitHead || 0, "Waitlist", (c.wait || 0) + " RSVP" + (c.wait === 1 ? "" : "s"));
+    stat(c.attended || 0, "Checked in", c.checked ? c.checked + " RSVP" + (c.checked === 1 ? "" : "s") : "None yet");
+    body.appendChild(sum);
+    // tools
+    var tools = el("div", "rv-tools");
+    var csv = el("button", "btn ghost", "Download CSV"); csv.type = "button"; csv.addEventListener("click", rvCsv);
+    var scope = el("select"); scope.className = "rv-scope"; scope.setAttribute("aria-label", "Who to contact");
+    [["going", "Going"], ["waitlist", "Waitlist"], ["all", "Going + waitlist"], ["checked", "Checked in"]].forEach(function (o) { scope.appendChild(new Option(o[1], o[0])); });
+    scope.value = rv.scope; scope.addEventListener("change", function () { rv.scope = scope.value; });
+    var cpy = el("button", "btn ghost", "Copy emails"); cpy.type = "button";
+    cpy.addEventListener("click", function () { var e = rvEmails(rv.scope); if (!e.length) return toast("No email addresses in that group.", true); copyText(e.join(", "), e.length + " email address" + (e.length === 1 ? "" : "es") + " copied. Paste them into BCC."); });
+    var mail = el("button", "btn", "Email in my mail app"); mail.type = "button";
+    mail.addEventListener("click", function () {
+      var e = rvEmails(rv.scope); if (!e.length) return toast("No email addresses in that group.", true);
+      var href = "mailto:?bcc=" + e.map(encodeURIComponent).join(",") + "&subject=" + encodeURIComponent(ev.title || "");
+      if (href.length > 1900) { copyText(e.join(", "), "That's too many addresses for one email link, so they're copied instead. Paste them into BCC."); return; }
+      location.href = href;
+    });
+    var grp = el("div", "rv-grp"); grp.appendChild(el("span", "flab", "Contact")); grp.appendChild(scope); grp.appendChild(cpy); grp.appendChild(mail);
+    if (!rv.door) tools.appendChild(grp);
+    var right = el("div", "rv-grp");
+    var door = el("button", "btn ghost" + (rv.door ? " on" : ""), rv.door ? "Exit door check-in" : "Door check-in"); door.type = "button";
+    door.addEventListener("click", function () { rv.door = !rv.door; rvRender(); });
+    var add = el("button", "btn ghost", "+ Add person"); add.type = "button"; add.addEventListener("click", function () { rvAddForm(); });
+    right.appendChild(csv); right.appendChild(add); right.appendChild(door);
+    tools.appendChild(right);
+    body.appendChild(tools);
+    body.appendChild(el("p", "hint rv-note", rv.door ? "Door check-in: search a name and tap the box when they arrive. For a party, set how many came. Walk-ins: + Add person." : "Emails go out from your own email, so replies come to you. Use BCC so people don't see each other's addresses."));
+    var addBox = el("div", "rv-add"); addBox.id = "rv-add"; addBox.hidden = true; body.appendChild(addBox);
+    // search
+    var srch = el("input"); srch.type = "text"; srch.placeholder = "Search names, emails, companies…"; srch.className = "rv-search"; srch.value = rv.q;
+    srch.addEventListener("input", function () { rv.q = srch.value; rvRows(); });
+    body.appendChild(srch);
+    var list = el("div", "rv-list" + (rv.door ? " door" : "")); list.id = "rv-list"; body.appendChild(list);
+    rvRows();
+    if (rv.door) setTimeout(function () { srch.focus(); }, 30);
+  }
+  function rvRows() {
+    var list = $("rv-list"); if (!list) return; list.innerHTML = "";
+    var all = rv.data.rsvps || [], q = rv.q.trim().toLowerCase();
+    var shown = all.filter(function (r) { return rv.showCancelled || r.status !== "cancelled"; })
+      .filter(function (r) { return !q || [r.name, r.email, r.company, r.suite].join(" ").toLowerCase().indexOf(q) !== -1; });
+    if (rv.door) shown.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    else shown.sort(function (a, b) { var o = { going: 0, waitlist: 1, cancelled: 2 }; return (o[a.status] - o[b.status]) || ((a.position || 0) - (b.position || 0)) || (a.created < b.created ? -1 : 1); });
+    var cancelled = all.filter(function (r) { return r.status === "cancelled"; }).length;
+    if (!all.length) { list.appendChild(el("div", "empty", "No RSVPs yet. Share the event link to start collecting them.")); return; }
+    if (!shown.length) list.appendChild(el("div", "empty", "No one matches “" + rv.q + "”."));
+    shown.forEach(function (r) {
+      var row = el("div", "rv-row st-" + r.status + (r.attended !== "" && r.attended > 0 ? " came" : ""));
+      // check-in
+      var ci = el("div", "rv-ci"), lab = el("label"), cb = el("input"); cb.type = "checkbox";
+      cb.checked = r.attended !== "" && r.attended > 0; cb.disabled = r.status === "cancelled";
+      cb.setAttribute("aria-label", "Checked in: " + r.name);
+      cb.addEventListener("change", function () { rvCall("rsvpUpdate", { id: r.id, changes: { attended: cb.checked ? r.party : "" } }); });
+      lab.appendChild(cb); lab.appendChild(el("span", null, rv.door ? (cb.checked ? "Here" : "Check in") : "Came")); ci.appendChild(lab);
+      if (cb.checked && r.party > 1) {
+        var n = el("input"); n.type = "number"; n.min = 0; n.max = 50; n.value = r.attended; n.className = "rv-came"; n.title = "How many came";
+        n.setAttribute("aria-label", "How many of " + r.name + "'s party came");
+        n.addEventListener("change", function () { rvCall("rsvpUpdate", { id: r.id, changes: { attended: n.value === "" ? "" : n.value } }); });
+        ci.appendChild(n); ci.appendChild(el("small", null, "of " + r.party));
+      }
+      row.appendChild(ci);
+      var who = el("div", "rv-who"); who.appendChild(el("b", null, r.name));
+      var bits = [r.party > 1 ? "Party of " + r.party : "1 person", r.company, r.suite ? "Suite " + r.suite : ""].filter(Boolean).join(" · ");
+      who.appendChild(el("span", null, bits));
+      if (r.email) { var em = el("a", "rv-email", r.email); em.href = "mailto:" + r.email; who.appendChild(em); }
+      if (r.note) who.appendChild(el("span", "rv-n", "“" + r.note + "”"));
+      row.appendChild(who);
+      if (!rv.door) {
+        var stc = el("div", "rv-st"), sel = el("select"); sel.setAttribute("aria-label", "Status for " + r.name);
+        [["going", "Going"], ["waitlist", "Waitlist" + (r.position ? " #" + r.position : "")], ["cancelled", "Cancelled"]].forEach(function (o) { sel.appendChild(new Option(o[1], o[0])); });
+        sel.value = r.status;
+        sel.addEventListener("change", function () {
+          if (sel.value === "going" && r.status === "waitlist") toast("Moved to Going. (Moving people yourself doesn't email them.)");
+          rvCall("rsvpUpdate", { id: r.id, changes: { status: sel.value } });
+        });
+        stc.appendChild(sel);
+        if (r.updatedBy && /^auto/.test(r.updatedBy)) stc.appendChild(el("small", null, r.updatedBy.replace(/^auto \(/, "").replace(/\)$/, "")));
+        row.appendChild(stc);
+        var rm = el("button", "link del", "Remove"); rm.type = "button";
+        rm.addEventListener("click", function () { if (confirm("Remove " + r.name + " from the list completely? (To keep a record, set them to Cancelled instead.)")) rvCall("rsvpDelete", { id: r.id }); });
+        var ac = el("div", "rv-act"); ac.appendChild(rm); row.appendChild(ac);
+      }
+      list.appendChild(row);
+    });
+    if (cancelled) {
+      var t = el("button", "link rv-more", rv.showCancelled ? "Hide cancelled" : "Show " + cancelled + " cancelled"); t.type = "button";
+      t.addEventListener("click", function () { rv.showCancelled = !rv.showCancelled; rvRows(); }); list.appendChild(t);
+    }
+  }
+  function rvAddForm() {
+    var box = $("rv-add"); box.hidden = false; box.innerHTML = "";
+    var f = el("form"); f.noValidate = true;
+    function fld(label, inp, cls) { var l = el("label", "f" + (cls ? " " + cls : "")); l.appendChild(el("span", null, label)); l.appendChild(inp); return l; }
+    var nm = el("input"); nm.type = "text"; nm.maxLength = 80; var em = el("input"); em.type = "email";
+    var py = el("input"); py.type = "number"; py.min = 1; py.max = 50; py.value = 1;
+    var co = el("input"); co.type = "text"; co.maxLength = 80; var su = el("input"); su.type = "text"; su.maxLength = 20;
+    var ck = el("label", "switch"), cki = el("input"); cki.type = "checkbox"; cki.checked = rv.door; ck.appendChild(cki); ck.appendChild(document.createTextNode(" Checked in now (a walk-in)"));
+    var g = el("div", "rv-addgrid");
+    g.appendChild(fld("Name *", nm)); g.appendChild(fld("Email (optional)", em)); g.appendChild(fld("Party size", py));
+    g.appendChild(fld("Company (optional)", co)); g.appendChild(fld("Suite (optional)", su));
+    f.appendChild(g); f.appendChild(ck);
+    f.appendChild(el("p", "hint", "People you add here always go on the Going list, even past the limit. They don't get an email."));
+    var act = el("div", "actions"), cn = el("button", "btn ghost", "Cancel"), sv = el("button", "btn", "Add"); cn.type = "button"; sv.type = "submit";
+    cn.addEventListener("click", function () { box.hidden = true; });
+    act.appendChild(cn); act.appendChild(sv); f.appendChild(act);
+    f.addEventListener("submit", function (e) {
+      e.preventDefault(); if (!nm.value.trim()) { toast("Please add a name.", true); nm.focus(); return; }
+      busy(sv, true, "Adding…");
+      api("rsvpAdd", { eventId: rv.eventId, person: { name: nm.value, email: em.value, party: py.value, company: co.value, suite: su.value, checkIn: cki.checked } })
+        .then(function (j) { rvShow(j); toast(nm.value.trim() + " added."); })
+        .catch(function (err) { toast(err.message, true); busy(sv, false); });
+    });
+    box.appendChild(f); nm.focus();
+  }
+
+  /* ---------- EVENT REPORTS (Tenant Portal > Event reports) ---------- */
+  var repYear = null, repData = null;
+  function renderTpReports(pane) {
+    var head = el("div", "toolbar"), left = el("div"), yr = el("select"); yr.setAttribute("aria-label", "Year");
+    left.appendChild(el("span", "flab", "Year ")); left.appendChild(yr);
+    var dl = el("button", "btn ghost", "Download spreadsheet"); dl.type = "button"; dl.disabled = true;
+    head.appendChild(left); head.appendChild(dl); pane.appendChild(head);
+    var box = el("div"); box.innerHTML = '<p class="hint">Loading…</p>'; pane.appendChild(box);
+    function load(y) {
+      box.innerHTML = '<p class="hint">Loading…</p>';
+      api("eventReport", { year: y || "" }).then(function (j) {
+        repData = j; repYear = j.year; yr.length = 0;
+        j.years.forEach(function (x) { yr.appendChild(new Option(x, x)); }); yr.value = j.year; dl.disabled = !j.events.length;
+        draw(j);
+      }).catch(function (err) { box.innerHTML = ""; toast(err.message, true); });
+    }
+    yr.addEventListener("change", function () { load(yr.value); });
+    dl.addEventListener("click", function () {
+      var rows = [["Event", "Date", "Takes RSVPs", "RSVP'd (people)", "Waitlist (people)", "Checked in (people)", "Counted", "Counted by", "Status"]];
+      repData.events.forEach(function (e) { rows.push([e.title, e.date, e.rsvp ? "Yes" : "No", e.rsvpHead || 0, e.waitHead || 0, e.checkedHead || 0, e.counted === "" ? "" : e.counted, e.countedBy, e.upcoming ? "Upcoming" : e.deleted ? "Deleted" : "Held"]); });
+      var csv = rows.map(function (r) { return r.map(function (v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(","); }).join("\r\n");
+      var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv" })); a.download = "The Reserve events " + repYear + ".csv";
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    });
+    function draw(j) {
+      box.innerHTML = "";
+      var t = j.totals, cards = el("div", "rv-sum rep");
+      function card(n, l, s) { var d = el("div"); d.appendChild(el("b", null, n)); d.appendChild(el("span", null, l)); if (s) d.appendChild(el("small", null, s)); cards.appendChild(d); }
+      card(t.events, "Events held", t.eventsWithRsvp + " with RSVPs");
+      card(t.attendees.toLocaleString("en-US"), "Attendees", "From check-ins, or RSVPs when nobody was checked in");
+      card(t.checkedIn.toLocaleString("en-US"), "Checked in at the door");
+      if (t.upcoming) card(t.upcoming, "Still to come", "Not counted yet");
+      box.appendChild(cards);
+      var ranked = j.events.filter(function (e) { return !e.upcoming && e.counted !== ""; }).sort(function (a, b) { return (b.counted || 0) - (a.counted || 0); });
+      if (ranked.length) {
+        box.appendChild(el("h3", "sub", "Top events by turnout"));
+        var tb = el("table", "grid rep"), th = el("thead"), hr = el("tr");
+        ["", "Event", "Date", "RSVP'd", "Checked in", "Counted"].forEach(function (h) { hr.appendChild(el("th", null, h)); }); th.appendChild(hr); tb.appendChild(th);
+        var bd = el("tbody");
+        ranked.forEach(function (e, i) {
+          var tr = el("tr"); tr.appendChild(el("td", "rk", String(i + 1)));
+          var tn = el("td", "c-b"); tn.appendChild(el("b", null, e.title)); if (e.deleted) tn.appendChild(el("span", "flag mut", "Deleted")); tr.appendChild(tn);
+          tr.appendChild(el("td", null, niceDate(e.date))); tr.appendChild(el("td", null, e.rsvp ? String(e.rsvpHead || 0) : "–"));
+          tr.appendChild(el("td", null, e.checkedHead ? String(e.checkedHead) : "–"));
+          var tc = el("td"); tc.appendChild(el("b", null, String(e.counted))); tc.appendChild(el("span", "sub2", e.countedBy === "check-in" ? "check-ins" : "RSVPs")); tr.appendChild(tc);
+          bd.appendChild(tr);
+        });
+        tb.appendChild(bd); box.appendChild(tb);
+      }
+      var other = j.events.filter(function (e) { return e.upcoming || e.counted === ""; });
+      if (other.length) {
+        box.appendChild(el("h3", "sub", "Other events this year"));
+        var ul = el("ul", "rep-other");
+        other.forEach(function (e) { var li = el("li"); li.appendChild(el("b", null, e.title)); li.appendChild(document.createTextNode(" · " + niceDate(e.date) + (e.upcoming ? " · upcoming" + (e.rsvp ? ", " + (e.rsvpHead || 0) + " RSVP'd so far" : "") : " · no RSVPs or check-ins"))); ul.appendChild(li); });
+        box.appendChild(ul);
+      }
+      if (!j.events.length) box.appendChild(el("div", "empty", "No one-time events in " + j.year + " yet."));
+      box.appendChild(el("p", "hint", "Counts one-time events (weekly ones like food trucks are left out). For each event, people checked in at the door count; if nobody was checked in, its RSVPs (Going) count instead. Events deleted later still count, from their RSVPs."));
+    }
+    load(repYear);
+  }
+
+  /* ---------- image / PDF flyer upload for events ---------- */
+  var pdfLib = null;
+  function loadPdfJs() {
+    if (pdfLib) return pdfLib;
+    pdfLib = new Promise(function (res, rej) {
+      var s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+      s.onload = function () { window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; res(window.pdfjsLib); };
+      s.onerror = function () { pdfLib = null; rej(new Error("The PDF preview tool couldn't load.")); };
+      document.head.appendChild(s);
+    });
+    return pdfLib;
+  }
+  /** First page of a PDF as a JPEG data URL (for the event's picture). */
+  function pdfFirstPage(dataUrl) {
+    return loadPdfJs().then(function (lib) {
+      var bin = atob(dataUrl.split(",")[1]), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return lib.getDocument({ data: bytes }).promise;
+    }).then(function (doc) { return doc.getPage(1); }).then(function (pg) {
+      var v0 = pg.getViewport({ scale: 1 }), scale = Math.min(3, 1600 / Math.max(v0.width, v0.height)), v = pg.getViewport({ scale: scale });
+      var c = document.createElement("canvas"); c.width = Math.round(v.width); c.height = Math.round(v.height);
+      var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+      return pg.render({ canvasContext: g, viewport: v }).promise.then(function () { return c.toDataURL("image/jpeg", 0.86); });
+    });
+  }
+  function flyerField(f, it) {
+    var wrap = el("div", "flyer"); wrap.appendChild(el("span", "flab", f.l));
+    var img = el("input"), fl = el("input"); img.type = fl.type = "hidden"; img.dataset.k = "image"; fl.dataset.k = "flyer";
+    img.value = it ? it.image || "" : ""; fl.value = it ? it.flyer || "" : "";
+    var row = el("div", "imgrow"), pv = el("div", "pv tall"), side = el("div");
+    var pick = el("button", "btn ghost", "Choose image or PDF"); pick.type = "button";
+    var fi = el("input"); fi.type = "file"; fi.accept = "image/png,image/jpeg,application/pdf"; fi.hidden = true;
+    var note = el("div", "hint"), flLine = el("div", "fl-line"), rmImg = el("button", "link", "Remove picture"); rmImg.type = "button"; rmImg.style.marginLeft = "14px";
+    function show() {
+      pv.innerHTML = "";
+      if (img.value) { var im = new Image(); im.src = planData[imgBase(img.value)] || imgBase(img.value); im.onerror = function () { pv.textContent = "Processing…"; }; pv.appendChild(im); }
+      else pv.textContent = "No picture";
+      rmImg.hidden = !img.value;
+      flLine.innerHTML = "";
+      if (fl.value) {
+        flLine.appendChild(el("span", "pill ready", "PDF flyer"));
+        var a = el("a", null, " View"); a.href = fl.value; a.target = "_blank"; a.rel = "noopener"; flLine.appendChild(a);
+        var x = el("button", "link", "Remove PDF"); x.type = "button"; x.style.marginLeft = "12px";
+        x.addEventListener("click", function () { fl.value = ""; show(); }); flLine.appendChild(x);
+      }
+    }
+    rmImg.addEventListener("click", function () { img.value = ""; show(); });
+    pick.addEventListener("click", function () { fi.click(); });
+    function done() { tpUploads--; $("b-save-tp").disabled = tpUploads > 0; pick.disabled = false; }
+    fi.addEventListener("change", function () {
+      var file = fi.files[0]; fi.value = ""; if (!file) return;
+      if (/^image\/(png|jpeg)$/.test(file.type)) {
+        tpUploads++; $("b-save-tp").disabled = true; pick.disabled = true; note.textContent = "Uploading picture…";
+        shrink(file).then(function (out) {
+          return api("upload", { file: { name: file.name, mime: out.mime, data: out.dataUrl, folder: "tenant" } }).then(function (j) {
+            img.value = j.url; planData[j.url] = out.dataUrl; show(); note.textContent = "Uploaded ✓ Remember to Save.";
+          });
+        }).catch(function (err) { note.textContent = ""; toast(err.message, true); }).then(done);
+        return;
+      }
+      if (file.type !== "application/pdf") { toast("Please choose a PNG, JPG or PDF.", true); return; }
+      if (file.size > 5 * 1048576) { toast("That PDF is over 5 MB. Try exporting it smaller.", true); return; }
+      tpUploads++; $("b-save-tp").disabled = true; pick.disabled = true; note.textContent = "Uploading PDF…";
+      var rd = new FileReader();
+      rd.onload = function () {
+        var pdfData = rd.result;
+        api("upload", { file: { name: file.name, mime: "application/pdf", data: pdfData, folder: "tenant" } }).then(function (j) {
+          fl.value = j.url; show(); note.textContent = "Making a picture from page 1…";
+          return pdfFirstPage(pdfData).then(function (jpg) {
+            return api("upload", { file: { name: file.name.replace(/\.pdf$/i, "") + "-preview", mime: "image/jpeg", data: jpg, folder: "tenant" } }).then(function (k) {
+              img.value = k.url; planData[k.url] = jpg; show(); note.textContent = "Uploaded ✓ The PDF's first page is the picture. Remember to Save.";
+            });
+          }).catch(function () { note.textContent = "The PDF is uploaded, but a picture couldn't be made from it. Add one with “Choose image or PDF” (a PNG or JPG)."; });
+        }).catch(function (err) { note.textContent = ""; toast(err.message, true); }).then(done);
+      };
+      rd.readAsDataURL(file);
+    });
+    side.appendChild(pick); side.appendChild(rmImg); side.appendChild(flLine); side.appendChild(note);
+    side.appendChild(el("div", "hint", "A picture shows in the calendar list, the event popup and the event's page (and when the link is shared). A PDF flyer also gets a “View flyer” button."));
+    row.appendChild(pv); row.appendChild(side); row.appendChild(fi);
+    wrap.appendChild(row); wrap.appendChild(img); wrap.appendChild(fl);
+    show();
+    return wrap;
+  }
 
   /* ---------- tabs + history ---------- */
   document.querySelectorAll("[data-tab]").forEach(function (t) {
