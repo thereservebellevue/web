@@ -13,6 +13,13 @@
   var SITE_URL = "https://www.reservebellevue.com/";                  // logo link
   var PORTAL_URL = "https://www.reservebellevue.com/tenant-portal/";   // "All events" link
   var TIMEZONE = "America/Los_Angeles";
+  var PRIVACY_URL = "https://www.cbre.com/about-us/global-privacy-and-cookie-notice";
+  // under the RSVP button
+  var RSVP_PRIVACY = "We use your details only to manage your RSVP for this event. This browser remembers them to fill in the form next time.";
+  // bottom of each event page (these pages don't have the site's footer)
+  var LEGAL_COPYRIGHT = "\u00a9{year} CBRE, Inc. All rights reserved.";
+  var LEGAL_DISCLAIMER = "This information has been obtained from sources believed reliable, but has not been verified for accuracy or completeness. Any projections, opinions, or estimates are subject to uncertainty. The information may not represent the current or future performance of the property. You and your advisors should conduct a careful, independent investigation of the property and verify all information. Any reliance on this information is solely at your own risk. CBRE and the CBRE logo are service marks of CBRE, Inc. and/or its affiliated or related companies in the United States and other countries. All other marks displayed on this document are the property of their respective owners. Photos herein are the property of their respective owners and use of these images without the express written consent of the owner is prohibited.";
+  var LEGAL_PRIVACY = "This site uses cookies and similar technologies, such as your browser's local storage, to make it work and to remember your preferences. If you RSVP to an event, we use the details you give only to manage that event. By using this site, you agree to this use.";
   var LOGO = ["M77.89,34.5l4.58,6.45,1.7-.22-4.76-6.67c1.58-.68,2.78-2,2.78-3.91,0-2.7-2.04-3.83-4.61-3.83h-3.31v14.45l1.5.19v-6.41l.91.02c.45,0,.78-.02,1.21-.08M75.77,33.66v-6.4h1.5c2,0,3.25,1.05,3.25,3.07,0,1.87-1.34,3.35-3.85,3.35l-.91-.02ZM3.62,34.5l4.58,6.45,1.7-.22-4.75-6.67c1.58-.68,2.78-2,2.78-3.91,0-2.7-2.04-3.83-4.61-3.83H0v14.45l1.5.19v-6.41l.9.02c.45,0,.78-.02,1.21-.08M1.5,33.66v-6.4h1.5c2,0,3.25,1.05,3.25,3.07,0,1.87-1.34,3.35-3.85,3.35l-.9-.02ZM109.78,26.33v14.41h7.57l.14-1.05h-6.21v-6.07h4.86v-.99h-4.86v-5.25h6.03l-.12-1.05h-7.41ZM56.38,26.33v14.41h7.57l.14-1.05h-6.21v-6.07h4.86v-.99h-4.86v-5.25h6.03l-.13-1.05h-7.41ZM19.82,26.33v14.41h7.57l.13-1.05h-6.21v-6.07h4.86v-.99h-4.86v-5.25h6.03l-.13-1.05h-7.41ZM41.5,26.06c-2.63,0-4.12,1.77-4.12,3.5,0,1.46.95,2.74,2.43,3.69l1.79,1.11c1.79,1.11,2.53,1.91,2.53,3.21,0,1.42-1.11,2.57-2.78,2.57-2.28,0-2.94-1.52-2.99-3.35l-1.71.21c-.06,2.26,1.54,3.99,4.38,3.99,2.47,0,4.65-1.58,4.65-3.81,0-1.85-1.28-2.84-2.99-3.91l-1.52-.95c-1.52-.93-2.31-1.85-2.31-3.09s.78-2.33,2.35-2.33c1.75,0,2.39,1.32,2.41,2.61l1.71-.21c0-1.75-1.48-3.25-3.85-3.25M90.09,26.33l6.22,14.82,6.36-14.82h-1.13l-4.98,11.59-4.84-11.59h-1.63Z", "M35.68,52.68h.99c.78,0,1.45-.38,1.45-1.1,0-.56-.39-.88-1.16-.89.55-.04.97-.38.97-.86,0-.54-.41-.82-1.24-.82h-1.01v3.67ZM36.34,49.34h.27c.36,0,.63.18.63.59,0,.37-.23.63-.65.63h-.25v-1.22ZM36.34,50.88h.33c.4,0,.76.22.76.72,0,.46-.29.74-.78.74h-.31v-1.46ZM42.22,49.01v3.67h2.11v-.36h-1.46v-1.39h1.15v-.34h-1.15v-1.22h1.41v-.36h-2.06ZM48.61,49.01v3.67h2.12v-.37h-1.46v-3.3h-.65ZM54.51,49.01v3.67h2.12v-.37h-1.46v-3.3h-.65ZM60.58,49.01v3.67h2.11v-.36h-1.46v-1.39h1.15v-.34h-1.15v-1.22h1.41v-.36h-2.07ZM66.3,49.01l1.62,3.77,1.67-3.77h-.41l-1.1,2.5-1.05-2.5h-.73ZM73.01,49.01v2.39c0,.9.52,1.35,1.43,1.35s1.4-.56,1.4-1.54v-2.2h-.38v2.25c0,.71-.33,1.06-.9,1.06-.63,0-.89-.42-.89-1.13v-2.19h-.65ZM79.69,49.01v3.67h2.11v-.36h-1.46v-1.39h1.15v-.34h-1.15v-1.22h1.41v-.36h-2.07Z", "M56.41,0L18.75,3.55c-.24.02-.42.22-.42.45v15.54h1.4V6.23c0-.09.07-.17.17-.18L56.41,1.29V0Z", "M98.74,3.55L60.15,0v1.29l37.44,4.76c.1.01.17.09.17.18v13.3h1.4V4c0-.23-.18-.42-.42-.45", "M50.84 13.64 L50.84 14.24 L49.1 14.24 L49.1 19.54 L48.05 19.54 L48.05 14.24 L46.31 14.24 L46.31 13.64 L50.84 13.64Z", "M57.67 16.8 L57.67 19.53 L56.62 19.53 L56.62 13.64 L57.67 13.64 L57.67 16.22 L60.5 16.22 L60.5 13.64 L61.55 13.64 L61.55 19.53 L60.5 19.53 L60.5 16.8 L57.67 16.8Z", "M71.11 13.64 L71.11 14.22 L68.84 14.22 L68.84 16.17 L70.68 16.17 L70.68 16.72 L68.84 16.72 L68.84 18.95 L71.18 18.95 L71.18 19.54 L67.78 19.54 L67.78 13.64 L71.11 13.64Z", "M30.65,63.33l-10.76-1.47c-.09,0-.17-.09-.17-.18v-2.02c-.32.06-.97.12-1.4.16v3.51c0,.22.18.4.4.4l11.93-.12v-.29Z", "M19.73,56.02h-1.4v2.95c.42.02,1.07.04,1.4.08v-3.03Z", "M19.73 51.73 L18.33 51.74 L18.33 53.8 L19.73 53.79 L19.73 51.73Z", "M19.73 48.5 L18.33 48.5 L18.33 50.8 L19.73 50.79 L19.73 48.5Z", "M47.08 67.05 L56.4 67.91 L56.4 66.81 L47.08 66.79 L47.08 67.05Z", "M50.5,65.87l-8.23-1.05c-1.59.15-3.56.26-5.62.29l-6.8.06v.28l8.41.78c.67-.05,1.47-.08,2.3-.08h9.94v-.28Z", "M97.76 48.38 L97.76 52.3 L99.16 52.28 L99.16 48.38 L97.76 48.38Z", "M97.76 57.82 L99.16 57.81 L99.16 53.23 L97.76 53.24 L97.76 57.82Z", "M82.46,64.65c-2.13.01-4.55,0-6.49-.04l-10.27,1.31v.21c1.42.02,2.74.09,2.78.22.05.17-1.92.38-4.14.41l-4.19.03v1.13l31.73-2.94s-.03-.41-.03-.41l-9.38.09Z", "M97.76,61.68c0,.09-.07.17-.17.18,0,0-10.98,1.39-11.3,1.44v.27c.38,0,11.56-.11,12.76-.12.06,0,.11-.05.11-.11v-2.88h-1.4v1.22Z", "M97.76 58.77 L97.76 59.51 L99.16 59.5 L99.16 58.75 L97.76 58.77Z"];   // The Reserve wordmark (vector)
 
   /* ===== helpers ===== */
@@ -118,6 +125,9 @@
       }
       party.addEventListener("change", partyCheck); partyCheck();
       f.appendChild(err); f.appendChild(go);
+      var pl = el("div", "rsv-privacy", RSVP_PRIVACY + " ");   // a div, so the Tenant Portal's paragraph style doesn't enlarge it
+      var pa = el("a", null, "Privacy notice"); pa.href = PRIVACY_URL; pa.target = "_blank"; pa.rel = "noopener"; pl.appendChild(pa);
+      f.appendChild(pl);
       f.addEventListener("submit", function (e) {
         e.preventDefault(); err.hidden = true;
         if (!name.value.trim()) { err.textContent = "Please add your name."; err.hidden = false; name.focus(); return; }
@@ -262,6 +272,11 @@
       fw.appendChild(ul);
     }
     fw.appendChild(el("p", "rsv-fine", "The Reserve \u00b7 Bellevue, WA"));
+    var lg = el("div", "rsv-legal");
+    lg.appendChild(el("p", null, LEGAL_COPYRIGHT.replace("{year}", new Date().getFullYear()) + " " + LEGAL_DISCLAIMER));
+    var lp = el("p", null, LEGAL_PRIVACY + " "), la = el("a", null, "CBRE Global Privacy and Cookie Notice");
+    la.href = PRIVACY_URL; la.target = "_blank"; la.rel = "noopener"; lp.appendChild(la); lp.appendChild(document.createTextNode("."));
+    lg.appendChild(lp); fw.appendChild(lg);
     foot.appendChild(fw); root.appendChild(foot);
 
     // still on the calendar? (pages stay online after an event is deleted)

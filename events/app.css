@@ -43,6 +43,8 @@
 .rsv-link:disabled { opacity: .55; cursor: default; }
 .rsv-sent { font-size: 13px; color: var(--rsv-muted); margin-top: -4px; }
 .rsv-sent:empty { display: none; }
+.rsv-privacy { margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: var(--rsv-muted); }
+.rsv-privacy a { color: var(--rsv-gold-dark); text-underline-offset: 2px; }
 .rsv-f > small.rsv-warnline { color: var(--rsv-warn); font-weight: 700; }
 .rsv-jump { display: none; margin: 0 0 18px; }
 .rsv-compact .rsv-head h3 { font-size: 18px; }
@@ -74,6 +76,9 @@ body.rsv-page { margin: 0; background: var(--rsv-cream); color: var(--rsv-ink); 
 .rsv-foot li span { color: var(--rsv-muted); }
 .rsv-foot a { color: var(--rsv-gold-dark); text-underline-offset: 3px; }
 .rsv-fine { color: var(--rsv-muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; margin: 0; }
+.rsv-legal { margin-top: 16px; color: var(--rsv-muted); font-size: 11.5px; line-height: 1.6; }
+.rsv-legal p { margin: 0 0 8px; }
+.rsv-legal a { color: var(--rsv-gold-dark); text-underline-offset: 2px; }
 @media (max-width: 860px) {
   .rsv-wrap { padding: 0 18px; }
   .rsv-top .rsv-wrap { min-height: 66px; }
