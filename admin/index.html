@@ -234,6 +234,14 @@
   .flab { font-size: 11.5px; font-weight: 700; letter-spacing: .075em; text-transform: uppercase; color: var(--gold-dark); }
   .rv-note { margin: 8px 0 14px; }
   .rv-add { background: #fff; border: 1px solid var(--line); padding: 14px 16px 6px; margin-bottom: 14px; }
+  .rv-modes { display: flex; gap: 0; margin-bottom: 14px; flex-wrap: wrap; }
+  .rv-modes .btn { padding: 8px 12px; font-size: 11px; margin-right: -1px; }
+  .rv-modes .btn.on { background: var(--gold); border-color: var(--gold); color: #fff; }
+  .rv-add textarea { font-family: inherit; }
+  .rv-paste-pv { font-size: 13.5px; margin: -4px 0 12px; }
+  .rv-paste-pv ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); }
+  .rv-paste-pv li.mut { list-style: none; margin-left: -18px; }
+  .rv-who b.rv-hc { color: var(--gold-dark); font-style: italic; }
   .rv-addgrid { display: grid; grid-template-columns: 2fr 2fr 90px 1.5fr 100px; gap: 0 10px; }
   .rv-search { margin-bottom: 10px; }
   .rv-list { background: #fff; border: 1px solid var(--line); }
@@ -1011,7 +1019,7 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
   var $ = function (id) { return document.getElementById(id); };
   var state = { token: null, me: null, suites: [], buildings: [], status: {}, editing: null, publicBase: "", types: [], contacts: [] };
   var READY = "Reserve Ready Suite", CAMPUS = "Campus Availability";
-  var BACKEND_VERSION = "15";   // must match CONFIG.VERSION in Code.gs
+  var BACKEND_VERSION = "17";   // must match CONFIG.VERSION in Code.gs
   function PUBLIC_BASE() { return state.publicBase || "https://thereservebellevue.github.io/web/"; }
   var SKEY = "reserve-editor-session";
 
@@ -1881,7 +1889,8 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
       { k: "image", l: "Picture or flyer (optional)", t: "flyer" },
       { k: "rsvp", l: "Collect RSVPs (one-time events only)", t: "flag" },
       { k: "cap", l: "Limit (optional)", t: "num", half: 1, dep: "rsvp", ph: "e.g. 60", hint: "Total people, counting party size. Past the limit, people join a waitlist and move up automatically." },
-      { k: "rsvpUntil", l: "RSVPs close (optional)", t: "date", half: 1, dep: "rsvp", hint: "Last day to RSVP. Blank = until the event." }] },
+      { k: "rsvpUntil", l: "RSVPs close (optional)", t: "date", half: 1, dep: "rsvp", hint: "Last day to RSVP. Blank = until the event." },
+      { k: "waitOnly", l: "Full: waitlist only", t: "flag", dep: "rsvp", hint: "New RSVPs join the waitlist and nobody moves up, even if someone cancels. People already going keep their spots. Turn it off to let the waitlist move up into open spots (they get an email)." }] },
     amenities: { label: "Amenities", one: "amenity", order: true, fields: [
       { k: "name", l: "Name", t: "text", max: 60, req: 1 },
       { k: "category", l: "Category (filter button on the page)", t: "text", max: 40, list: ["Food & Drink", "Fitness & Wellness", "Outdoors", "Meeting Space", "Services"] },
@@ -1971,6 +1980,7 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
         if (it.rsvp || rc) {
           var rtxt = "RSVPs" + (rc ? ": " + rc.goingHead + " going" + (it.cap ? " of " + it.cap : "") + (rc.waitHead ? " \u00b7 " + rc.waitHead + " waitlist" : "") + (rc.attended ? " \u00b7 " + rc.attended + " came" : "") : (it.cap ? ": limit " + it.cap : ": none yet"));
           b.appendChild(el("span", "flag gold", rtxt));
+          if (it.rsvp && it.waitOnly) b.appendChild(el("span", "flag warn", "Full: waitlist only"));
         }
         if (it.flyer) b.appendChild(el("span", "flag mut", "PDF flyer"));
       } else if (key === "announcements") {
@@ -2110,8 +2120,9 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
       var val = it ? it[f.k] : (f.k === "status" ? (f.opts ? f.opts[0][0] : "") : f.t === "yesno" ? true : f.t === "flag" ? false : "");
       var wrap;
       if (f.t === "flag") {
-        wrap = el("label", "switch"); var cf = el("input"); cf.type = "checkbox"; cf.checked = val === true; cf.dataset.k = f.k; cf.dataset.t = "flag";
-        wrap.appendChild(cf); wrap.appendChild(document.createTextNode(" " + f.l));
+        var sw = el("label", "switch"); var cf = el("input"); cf.type = "checkbox"; cf.checked = val === true; cf.dataset.k = f.k; cf.dataset.t = "flag";
+        sw.appendChild(cf); sw.appendChild(document.createTextNode(" " + f.l));
+        if (f.hint) { wrap = el("div", "f"); wrap.appendChild(sw); var fh = el("div", "hint", f.hint); fh.style.marginTop = "4px"; wrap.appendChild(fh); } else wrap = sw;
       } else if (f.t === "flyer") {
         wrap = flyerField(f, it);
       } else if (f.t === "yesno") {
@@ -2304,6 +2315,7 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
       lr.appendChild(inp); lr.appendChild(cp); lr.appendChild(op); body.appendChild(lr);
     }
     if (ev.rsvp === false) body.appendChild(el("p", "hint", "RSVPs are turned off for this event, so the form doesn't show on the website. The list below is kept."));
+    else if (ev.waitOnly) body.appendChild(el("p", "hint rv-wo", "\u201cFull: waitlist only\u201d is on: new RSVPs join the waitlist and nobody moves up automatically. Turn it off on the event (Edit) to let the waitlist move up."));
     // summary
     var sum = el("div", "rv-sum");
     function stat(n, l, sub) { var d = el("div"); d.appendChild(el("b", null, n)); d.appendChild(el("span", null, l)); if (sub) d.appendChild(el("small", null, sub)); sum.appendChild(d); }
@@ -2332,11 +2344,11 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
     var right = el("div", "rv-grp");
     var door = el("button", "btn ghost" + (rv.door ? " on" : ""), rv.door ? "Exit door check-in" : "Door check-in"); door.type = "button";
     door.addEventListener("click", function () { rv.door = !rv.door; rvRender(); });
-    var add = el("button", "btn ghost", "+ Add person"); add.type = "button"; add.addEventListener("click", function () { rvAddForm(); });
+    var add = el("button", "btn ghost", "+ Add people"); add.type = "button"; add.addEventListener("click", function () { rvAddForm(); });
     right.appendChild(csv); right.appendChild(add); right.appendChild(door);
     tools.appendChild(right);
     body.appendChild(tools);
-    body.appendChild(el("p", "hint rv-note", rv.door ? "Door check-in: search a name and tap the box when they arrive. For a party, set how many came. Walk-ins: + Add person." : "Emails go out from your own email, so replies come to you. Use BCC so people don't see each other's addresses."));
+    body.appendChild(el("p", "hint rv-note", rv.door ? "Door check-in: search a name and tap the box when they arrive. For a party, set how many came. Walk-ins: + Add people." : "Emails go out from your own email, so replies come to you. Use BCC so people don't see each other's addresses."));
     var addBox = el("div", "rv-add"); addBox.id = "rv-add"; addBox.hidden = true; body.appendChild(addBox);
     // search
     var srch = el("input"); srch.type = "text"; srch.placeholder = "Search names, emails, companies…"; srch.className = "rv-search"; srch.value = rv.q;
@@ -2361,18 +2373,18 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
       // check-in
       var ci = el("div", "rv-ci"), lab = el("label"), cb = el("input"); cb.type = "checkbox";
       cb.checked = r.attended !== "" && r.attended > 0; cb.disabled = r.status === "cancelled";
-      cb.setAttribute("aria-label", "Checked in: " + r.name);
+      cb.setAttribute("aria-label", "Checked in: " + (r.name || "headcount of " + r.party));
       cb.addEventListener("change", function () { rvCall("rsvpUpdate", { id: r.id, changes: { attended: cb.checked ? r.party : "" } }); });
       lab.appendChild(cb); lab.appendChild(el("span", null, rv.door ? (cb.checked ? "Here" : "Check in") : "Came")); ci.appendChild(lab);
       if (cb.checked && r.party > 1) {
-        var n = el("input"); n.type = "number"; n.min = 0; n.max = 50; n.value = r.attended; n.className = "rv-came"; n.title = "How many came";
+        var n = el("input"); n.type = "number"; n.min = 0; n.max = 1000; n.value = r.attended; n.className = "rv-came"; n.title = "How many came";
         n.setAttribute("aria-label", "How many of " + r.name + "'s party came");
         n.addEventListener("change", function () { rvCall("rsvpUpdate", { id: r.id, changes: { attended: n.value === "" ? "" : n.value } }); });
         ci.appendChild(n); ci.appendChild(el("small", null, "of " + r.party));
       }
       row.appendChild(ci);
-      var who = el("div", "rv-who"); who.appendChild(el("b", null, r.name));
-      var bits = [r.party > 1 ? "Party of " + r.party : "1 person", r.company, r.suite ? "Suite " + r.suite : ""].filter(Boolean).join(" · ");
+      var who = el("div", "rv-who"); who.appendChild(el("b", r.name ? null : "rv-hc", r.name || "Headcount (no names)"));
+      var bits = [!r.name ? r.party + (r.party === 1 ? " person" : " people") : r.party > 1 ? "Party of " + r.party : "1 person", r.company, r.suite ? "Suite " + r.suite : ""].filter(Boolean).join(" · ");
       who.appendChild(el("span", null, bits));
       if (r.email) { var em = el("a", "rv-email", r.email); em.href = "mailto:" + r.email; who.appendChild(em); }
       if (r.note) who.appendChild(el("span", "rv-n", "“" + r.note + "”"));
@@ -2389,7 +2401,7 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
         if (r.updatedBy && /^auto/.test(r.updatedBy)) stc.appendChild(el("small", null, r.updatedBy.replace(/^auto \(/, "").replace(/\)$/, "")));
         row.appendChild(stc);
         var rm = el("button", "link del", "Remove"); rm.type = "button";
-        rm.addEventListener("click", function () { if (confirm("Remove " + r.name + " from the list completely? (To keep a record, set them to Cancelled instead.)")) rvCall("rsvpDelete", { id: r.id }); });
+        rm.addEventListener("click", function () { if (confirm("Remove " + (r.name || "this headcount of " + r.party) + " from the list completely? (To keep a record, set them to Cancelled instead.)")) rvCall("rsvpDelete", { id: r.id }); });
         var ac = el("div", "rv-act"); ac.appendChild(rm); row.appendChild(ac);
       }
       list.appendChild(row);
@@ -2401,28 +2413,90 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
   }
   function rvAddForm() {
     var box = $("rv-add"); box.hidden = false; box.innerHTML = "";
-    var f = el("form"); f.noValidate = true;
+    var mode = rv.addMode || "one";
+    var seg = el("div", "rv-modes");
+    [["one", "One person or a headcount"], ["paste", "Paste a list"]].forEach(function (m) {
+      var b = el("button", "btn ghost" + (mode === m[0] ? " on" : ""), m[1]); b.type = "button";
+      b.addEventListener("click", function () { rv.addMode = m[0]; rvAddForm(); }); seg.appendChild(b);
+    });
+    box.appendChild(seg);
     function fld(label, inp, cls) { var l = el("label", "f" + (cls ? " " + cls : "")); l.appendChild(el("span", null, label)); l.appendChild(inp); return l; }
-    var nm = el("input"); nm.type = "text"; nm.maxLength = 80; var em = el("input"); em.type = "email";
-    var py = el("input"); py.type = "number"; py.min = 1; py.max = 50; py.value = 1;
-    var co = el("input"); co.type = "text"; co.maxLength = 80; var su = el("input"); su.type = "text"; su.maxLength = 20;
-    var ck = el("label", "switch"), cki = el("input"); cki.type = "checkbox"; cki.checked = rv.door; ck.appendChild(cki); ck.appendChild(document.createTextNode(" Checked in now (a walk-in)"));
-    var g = el("div", "rv-addgrid");
-    g.appendChild(fld("Name *", nm)); g.appendChild(fld("Email (optional)", em)); g.appendChild(fld("Party size", py));
-    g.appendChild(fld("Company (optional)", co)); g.appendChild(fld("Suite (optional)", su));
-    f.appendChild(g); f.appendChild(ck);
-    f.appendChild(el("p", "hint", "People you add here always go on the Going list, even past the limit. They don't get an email."));
+    var f = el("form"); f.noValidate = true;
+    var ck = el("label", "switch"), cki = el("input"); cki.type = "checkbox"; cki.checked = rv.door;
     var act = el("div", "actions"), cn = el("button", "btn ghost", "Cancel"), sv = el("button", "btn", "Add"); cn.type = "button"; sv.type = "submit";
     cn.addEventListener("click", function () { box.hidden = true; });
-    act.appendChild(cn); act.appendChild(sv); f.appendChild(act);
-    f.addEventListener("submit", function (e) {
-      e.preventDefault(); if (!nm.value.trim()) { toast("Please add a name.", true); nm.focus(); return; }
+    act.appendChild(cn); act.appendChild(sv);
+    function send(people) {
       busy(sv, true, "Adding…");
-      api("rsvpAdd", { eventId: rv.eventId, person: { name: nm.value, email: em.value, party: py.value, company: co.value, suite: su.value, checkIn: cki.checked } })
-        .then(function (j) { rvShow(j); toast(nm.value.trim() + " added."); })
+      var total = people.reduce(function (n, p) { return n + (+p.party || 1); }, 0);
+      api(people.length === 1 ? "rsvpAdd" : "rsvpAddMany", people.length === 1 ? { eventId: rv.eventId, person: people[0] } : { eventId: rv.eventId, people: people })
+        .then(function (j) { rvShow(j); toast("Added " + total + (total === 1 ? " person" : " people") + (people.length > 1 ? " (" + people.length + " entries)" : "") + "."); })
         .catch(function (err) { toast(err.message, true); busy(sv, false); });
+    }
+    if (mode === "one") {
+      var nm = el("input"); nm.type = "text"; nm.maxLength = 80; nm.placeholder = "Leave blank for a headcount";
+      var em = el("input"); em.type = "email";
+      var py = el("input"); py.type = "number"; py.min = 1; py.max = 1000; py.value = 1;
+      var co = el("input"); co.type = "text"; co.maxLength = 80; var su = el("input"); su.type = "text"; su.maxLength = 20;
+      var nt = el("input"); nt.type = "text"; nt.maxLength = 300; nt.placeholder = "e.g. RSVP'd by email before the website";
+      var g = el("div", "rv-addgrid");
+      g.appendChild(fld("Name (optional)", nm)); g.appendChild(fld("Email (optional)", em)); g.appendChild(fld("How many people", py));
+      g.appendChild(fld("Company (optional)", co)); g.appendChild(fld("Suite (optional)", su));
+      f.appendChild(g); f.appendChild(fld("Note (optional)", nt));
+      ck.appendChild(cki); ck.appendChild(document.createTextNode(" Checked in now (they're here)")); f.appendChild(ck);
+      f.appendChild(el("p", "hint", "Just need numbers? Leave the name blank and enter how many people: it counts toward the limit and the reports. People you add always go on the Going list (even past the limit) and don't get an email."));
+      f.appendChild(act);
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var n = parseInt(py.value, 10);
+        if (!(n >= 1 && n <= 1000)) { toast("How many people should be between 1 and 1,000.", true); py.focus(); return; }
+        send([{ name: nm.value.trim(), email: em.value.trim(), party: n, company: co.value, suite: su.value, note: nt.value, checkIn: cki.checked }]);
+      });
+      box.appendChild(f); (nm.value ? py : nm).focus();
+      return;
+    }
+    // ---- paste a list ----
+    var ta = el("textarea"); ta.rows = 7; ta.placeholder = "Ana Park, ana@acme.com, 2\nBen Lo\nCy Ng\tcy@northwind.com\n...";
+    f.appendChild(fld("One person per line", ta));
+    f.appendChild(el("p", "hint", "Copy a column or a few columns from a spreadsheet or an email and paste them here. On each line: the name, then optionally their email and how many people (party size), separated by commas or tabs. A line with just a number (like “12”) adds a headcount with no names."));
+    var pv = el("div", "rv-paste-pv"); f.appendChild(pv);
+    ck.appendChild(cki); ck.appendChild(document.createTextNode(" Mark them all as checked in")); f.appendChild(ck);
+    f.appendChild(act);
+    var parsed = [];
+    function parse() {
+      parsed = [];
+      ta.value.split(/\r?\n/).forEach(function (line) {
+        line = line.trim(); if (!line) return;
+        var parts = line.split(/\t|,|;/).map(function (x) { return x.trim(); }).filter(Boolean), p = { name: "", email: "", party: 1, checkIn: false }, words = [];
+        parts.forEach(function (x) {
+          if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x) && !p.email) p.email = x.replace(/^<|>$/g, "");
+          else if (/^\d{1,4}$/.test(x)) p.party = Math.max(1, parseInt(x, 10));
+          else { var m = /^(.*?)\s*<([^>]+@[^>]+)>$/.exec(x); if (m && !p.email) { p.email = m[2]; if (m[1]) words.push(m[1].replace(/^"|"$/g, "")); } else words.push(x); }
+        });
+        p.name = words.join(" ").replace(/\s+/g, " ").slice(0, 80);
+        var HEAD = /^(first|last|full)?\s*names?$|^e-?mail( address)?$|^party( size)?$|^guests?$|^(# of |number of )?(people|attendees|guests)$|^rsvps?$|^company$|^suite$|^notes?$|^phone$|^status$/i;
+        if (!p.email && parts.every(function (x) { return HEAD.test(x); })) return;   // a header row from a spreadsheet
+        parsed.push(p);
+      });
+      var people = parsed.reduce(function (n, p) { return n + p.party; }, 0), noName = parsed.filter(function (p) { return !p.name; }).length;
+      pv.innerHTML = "";
+      if (!parsed.length) return;
+      pv.appendChild(el("b", null, parsed.length + (parsed.length === 1 ? " entry, " : " entries, ") + people + (people === 1 ? " person" : " people")));
+      if (noName) pv.appendChild(document.createTextNode(" · " + noName + " headcount" + (noName === 1 ? "" : "s") + " with no name"));
+      var ul = el("ul");
+      parsed.slice(0, 6).forEach(function (p) { ul.appendChild(el("li", null, (p.name || "Headcount") + (p.email ? " · " + p.email : "") + (p.party > 1 ? " · " + p.party + " people" : ""))); });
+      if (parsed.length > 6) ul.appendChild(el("li", "mut", "…and " + (parsed.length - 6) + " more"));
+      pv.appendChild(ul);
+      sv.textContent = "Add " + people + (people === 1 ? " person" : " people");
+    }
+    ta.addEventListener("input", parse);
+    f.addEventListener("submit", function (e) {
+      e.preventDefault(); parse();
+      if (!parsed.length) { toast("Paste at least one line.", true); ta.focus(); return; }
+      if (parsed.length > 400) { toast("That's more than 400 lines. Please add them in smaller batches.", true); return; }
+      send(parsed.map(function (p) { p.checkIn = cki.checked; return p; }));
     });
-    box.appendChild(f); nm.focus();
+    box.appendChild(f); ta.focus();
   }
 
   /* ---------- EVENT REPORTS (Tenant Portal > Event reports) ---------- */
