@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T18:44:48.717Z",
+  "updated": "2026-12-02T19:55:27.281Z",
   "intro": {
     "title": "Tenant Portal",
     "text": "Everything for The Reserve's tenants in one place: what's happening on campus, amenities, forms and who to contact."
@@ -114,6 +114,33 @@
       "rsvpUntil": "2026-12-11",
       "waitOnly": false,
       "page": "https://thereservebellevue.github.io/web/events/candlelight-jazz-and-holiday-sweets-2026-12-17/"
+    },
+    {
+      "id": "Tmx6hfhd69148",
+      "title": "Holiday Complimentary Gift Wrapping",
+      "date": "2026-12-09",
+      "start": "10:00",
+      "end": "15:00",
+      "location": "Gateway 112, Suite 110",
+      "text": "Let us add a little holiday magic to your gifts! Bring your holiday purchases to our complimentary gift-wrapping station, featuring beautiful papers, ribbons and festive finishing touches.\n\nFour days of complimentary gift wrapping, exclusively for our tenant community.",
+      "link": "",
+      "linkLabel": "",
+      "status": "approved",
+      "image": "https://thereservebellevue.github.io/web/assets/tenant/gift-mx6jorpt.png",
+      "flyer": "",
+      "rsvp": false,
+      "cap": "",
+      "rsvpUntil": "",
+      "waitOnly": false,
+      "page": "https://thereservebellevue.github.io/web/events/holiday-complimentary-gift-wrapping-2026-12-09/",
+      "repeat": {
+        "every": "week",
+        "days": [
+          3,
+          4
+        ],
+        "until": "2026-12-17"
+      }
     }
   ],
   "amenities": [
