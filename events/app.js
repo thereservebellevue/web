@@ -68,9 +68,12 @@
   function input(type, name, max, ac) { var i = el("input"); i.type = type; i.name = name; if (max) i.maxLength = max; if (ac) i.autocomplete = ac; return i; }
 
   /* ===== the RSVP form =====
-     mountRsvp(container, event, { api, page, compact })  - event needs id, title, date, start, end, location, text, cap, rsvpUntil */
+     mountRsvp(container, event, { api, page, compact, calendar })
+       calendar: add-to-calendar buttons after RSVPing. Off by default in compact mode (the Tenant Portal popup);
+       event pages turn it off too, since both already show the buttons above the form.  - event needs id, title, date, start, end, location, text, cap, rsvpUntil */
   function mountRsvp(box, ev, opts) {
     opts = opts || {};
+    var showCal = opts.calendar != null ? !!opts.calendar : !opts.compact;
     var api = opts.api || DEFAULT_API, page = opts.page || ev.page || "", key = "reserve-rsvp-" + ev.id, status = null;
     box.classList.add("rsv"); if (opts.compact) box.classList.add("rsv-compact");
     function view(nodes) { box.innerHTML = ""; (Array.isArray(nodes) ? nodes : [nodes]).forEach(function (n) { if (n) box.appendChild(n); }); }
@@ -145,9 +148,9 @@
       }
       var going = r.status === "going";
       nodes.push(head(going ? "You're going!" : "You're on the waitlist",
-        going ? (r.party > 1 ? "Party of " + r.party + ". " : "") + (r.already ? "We updated your RSVP. " : "") + "See you there."
+        going ? (r.party > 1 ? "Party of " + r.party + ". " : "") + (r.already ? "We updated your RSVP. " : "") + "See you there." + (showCal ? "" : " Use the buttons above to add it to your calendar.")
               : (r.position ? "You're number " + r.position + " in line. " : "") + "If a spot opens up, you'll move up automatically and we'll email you."));
-      if (going) { nodes.push(el("div", "rsv-lbl", "Add it to your calendar")); nodes.push(calButtons(ev, page)); }
+      if (going && showCal) { nodes.push(el("div", "rsv-lbl", "Add it to your calendar")); nodes.push(calButtons(ev, page)); }
       var acts = el("div", "rsv-acts");
       var mail = el("button", "rsv-link", "Email me a confirmation"); mail.type = "button";
       var sent = el("span", "rsv-sent");
@@ -241,7 +244,7 @@
     });
     info.appendChild(share);
     main.appendChild(info);
-    if (ev.rsvp && !past) { var card = el("div", "rsv-card"); side.appendChild(card); main.appendChild(side); mountRsvp(card, ev, { api: api, page: url, token: token }); }
+    if (ev.rsvp && !past) { var card = el("div", "rsv-card"); side.appendChild(card); main.appendChild(side); mountRsvp(card, ev, { api: api, page: url, token: token, calendar: false }); }
     else main.classList.add("rsv-solo");
     root.appendChild(main);
 
