@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T16:29:48.689Z",
+  "updated": "2026-12-02T18:00:36.321Z",
   "intro": {
     "title": "Tenant Portal",
     "text": "Everything for The Reserve's tenants in one place: what's happening on campus, amenities, forms and who to contact."
@@ -104,7 +104,7 @@
       "end": "17:30",
       "location": "Dilettante cafe",
       "text": "Celebrate the season with an elegant afternoon of candlelight, live jazz featuring Stephanie Porter, wine and festive holiday sweets.\n\nEnjoy a special interactive holiday cookie-making workshop or simply stop by to enjoy the music and holiday cheer with your colleagues. Complimentary. RSVP required.",
-      "link": "https://thereservebellevue.github.io/web/assets/tenant/holiday-jazz-mx6btr4y.png",
+      "link": "",
       "linkLabel": "",
       "status": "approved",
       "image": "",
@@ -259,7 +259,7 @@
       "name": "Property Management Office",
       "role": "Talon M Management",
       "phone": "(425) 289-4900",
-      "email": "bellefield@talon-m.com",
+      "email": "TheReserve@Talon-m.com",
       "address": "1450 114th Ave SE, Ste 205 (Conifer Bldg), Bellevue, WA 98004"
     },
     {
@@ -279,19 +279,10 @@
   ],
   "connect": {
     "title": "Connect with us",
-    "text": "Share your company news, photos or events and we may feature them.",
-    "hashtag": "#TheReserveOP",
+    "text": "",
+    "hashtag": "",
     "email": "gwhite@talon-m.com",
-    "links": [
-      {
-        "label": "Instagram",
-        "url": "https://www.instagram.com/bellefieldofficepark/"
-      },
-      {
-        "label": "Facebook",
-        "url": "https://www.facebook.com/BellefieldOP"
-      }
-    ]
+    "links": []
   },
   "effect": {
     "on": true,
