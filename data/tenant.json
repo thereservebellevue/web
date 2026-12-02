@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T22:59:47.768Z",
+  "updated": "2026-12-02T01:01:11.518Z",
   "intro": {
     "title": "Tenant Portal",
     "text": "Everything for The Reserve's tenants in one place: what's happening on campus, amenities, forms and who to contact."
@@ -42,6 +42,30 @@
         ],
         "until": "2027-01-08"
       }
+    },
+    {
+      "id": "Tmx5es8igad35",
+      "title": "Holiday Moss Cloche Workshop",
+      "date": "2026-12-02",
+      "start": "15:00",
+      "end": "17:00",
+      "location": "Dilettante Cafe",
+      "text": "Create your own enchanting miniature woodland garden under glass. Join us for a hands-on botanical workshop featuring natural moss and seasonal accents.\n\nComplimentary. All materials provided. RSVP Required- FULL",
+      "link": "",
+      "linkLabel": "",
+      "status": "approved"
+    },
+    {
+      "id": "Tmx5f24v90e04",
+      "title": "Morning Specialty Coffee and Carolers",
+      "date": "2026-12-08",
+      "start": "08:00",
+      "end": "11:45",
+      "location": "Maplewood Building Entrance 8-9:45AM, Containers 10-11:45 AM",
+      "text": "Specialty Holiday Coffee & Carolers\n\nTuesday, December 8 | Morning\nEnjoy a festive morning featuring handcrafted specialty beverages from Panama Coffee and the sounds of traditional holiday music as the Dickens Carolers make their way throughout The Reserve.\n\nComplimentary for our tenant community.",
+      "link": "",
+      "linkLabel": "",
+      "status": "approved"
     }
   ],
   "amenities": [
