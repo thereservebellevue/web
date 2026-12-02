@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T01:36:50.956Z",
+  "updated": "2026-12-02T02:13:27.051Z",
   "intro": {
     "title": "Tenant Portal",
     "text": "Everything for The Reserve's tenants in one place: what's happening on campus, amenities, forms and who to contact."
@@ -63,7 +63,7 @@
       "image": "https://thereservebellevue.github.io/web/assets/tenant/moss-cloche-mx5gg2dp.jpg",
       "flyer": "",
       "rsvp": true,
-      "cap": "",
+      "cap": 1,
       "rsvpUntil": "",
       "page": "https://thereservebellevue.github.io/web/events/holiday-moss-cloche-workshop-2026-12-02/"
     },
