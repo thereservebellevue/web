@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T05:41:02.289Z",
+  "updated": "2026-12-02T16:08:56.542Z",
   "intro": {
     "title": "Tenant Portal",
     "text": "Everything for The Reserve's tenants in one place: what's happening on campus, amenities, forms and who to contact."
@@ -20,6 +20,14 @@
       "linkLabel": "",
       "from": "",
       "until": "2027-05-31"
+    },
+    {
+      "title": "Holiday Toy Drive",
+      "text": "Help bring holiday joy to local children and families! Join The Reserve in supporting Mary's Place by donating new, unwrapped toys at designated collection locations; Arbor, Cedar, Dilettante Cafe, Edifecs, Gateway 112, Maplewood and Woodridge",
+      "link": "",
+      "linkLabel": "",
+      "from": "",
+      "until": ""
     }
   ],
   "events": [
@@ -87,6 +95,25 @@
       "rsvpUntil": "",
       "waitOnly": false,
       "page": "https://thereservebellevue.github.io/web/events/morning-specialty-coffee-and-carolers-2026-12-08/"
+    },
+    {
+      "id": "Tmx6bi0j3e706",
+      "title": "Candlelight Jazz & Holiday Sweets",
+      "date": "2026-12-17",
+      "start": "15:00",
+      "end": "17:30",
+      "location": "Dilettante cafe",
+      "text": "Celebrate the season with an elegant afternoon of candlelight, live jazz featuring Stephanie Porter, wine and festive holiday sweets.\n\nEnjoy a special interactive holiday cookie-making workshop or simply stop by to enjoy the music and holiday cheer with your colleagues. Complimentary. RSVP required.",
+      "link": "",
+      "linkLabel": "",
+      "status": "approved",
+      "image": "",
+      "flyer": "",
+      "rsvp": false,
+      "cap": "",
+      "rsvpUntil": "",
+      "waitOnly": false,
+      "page": "https://thereservebellevue.github.io/web/events/candlelight-jazz-and-holiday-sweets-2026-12-17/"
     }
   ],
   "amenities": [
