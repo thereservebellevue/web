@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T02:13:27.051Z",
+  "updated": "2026-12-02T05:41:02.289Z",
   "intro": {
     "title": "Tenant Portal",
     "text": "Everything for The Reserve's tenants in one place: what's happening on campus, amenities, forms and who to contact."
@@ -39,6 +39,7 @@
       "rsvp": false,
       "cap": "",
       "rsvpUntil": "",
+      "waitOnly": false,
       "page": "https://thereservebellevue.github.io/web/events/food-trucks-2026-09-01/",
       "repeat": {
         "every": "week",
@@ -65,6 +66,7 @@
       "rsvp": true,
       "cap": 1,
       "rsvpUntil": "",
+      "waitOnly": true,
       "page": "https://thereservebellevue.github.io/web/events/holiday-moss-cloche-workshop-2026-12-02/"
     },
     {
@@ -83,6 +85,7 @@
       "rsvp": false,
       "cap": "",
       "rsvpUntil": "",
+      "waitOnly": false,
       "page": "https://thereservebellevue.github.io/web/events/morning-specialty-coffee-and-carolers-2026-12-08/"
     }
   ],
