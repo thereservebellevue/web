@@ -1,0 +1,86 @@
+/* =====================================================================
+   THE RESERVE: event pages + RSVP form (events/app.css)
+   COLORS + FONTS match the site. The RSVP form styles (.rsv) are also used inside the Tenant Portal.
+   ===================================================================== */
+.rsv, .rsv-page {
+  --rsv-gold: #a39068; --rsv-gold-dark: #7d6c4a; --rsv-ink: #333536; --rsv-cream: #f0ece6;
+  --rsv-card: #faf8f4; --rsv-line: #d9cfbd; --rsv-muted: #6f6a62; --rsv-ok: #4f6b4c; --rsv-warn: #a4492f;
+}
+.rsv *, .rsv-page * { box-sizing: border-box; }
+.rsv [hidden], .rsv-page [hidden] { display: none !important; }
+
+/* ---------- RSVP form ---------- */
+.rsv { font-family: "avenir-next-lt-pro", "Avenir Next", Avenir, "Segoe UI", sans-serif; color: var(--rsv-ink); }
+.rsv-head h3 { margin: 0; font-family: "freight-neo-pro", Georgia, serif; font-weight: 500; font-size: 22px; text-transform: uppercase; letter-spacing: .075em; line-height: 1.2; }
+.rsv-sub { margin: 6px 0 0; font-family: "freight-neo-pro", Georgia, serif; font-size: 16px; line-height: 1.5; color: var(--rsv-muted); }
+.rsv-head { margin-bottom: 16px; }
+.rsv-form { display: block; }
+.rsv-f { display: block; margin-bottom: 12px; }
+.rsv-f > span { display: block; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--rsv-gold-dark); margin-bottom: 5px; }
+.rsv-f > small { display: block; font-size: 12px; color: var(--rsv-muted); margin-top: 3px; }
+.rsv input[type=text], .rsv input[type=email], .rsv select, .rsv textarea {
+  width: 100%; padding: 10px 11px; border: 1px solid var(--rsv-line); background: #fff; border-radius: 0; font: inherit; font-size: 15px; color: var(--rsv-ink); }
+.rsv textarea { resize: vertical; min-height: 54px; }
+.rsv input:focus, .rsv select:focus, .rsv textarea:focus { outline: 2px solid var(--rsv-gold); outline-offset: 0; border-color: var(--rsv-gold); }
+.rsv-two { display: grid; grid-template-columns: 1fr 120px; gap: 10px; }
+.rsv-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.rsv-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 15px; border: 1px solid var(--rsv-gold); background: transparent;
+  color: var(--rsv-gold-dark); text-decoration: none; cursor: pointer; font: inherit; font-weight: 700; font-size: 11.5px; text-transform: uppercase; letter-spacing: .075em;
+  transition: background .2s, color .2s; }
+.rsv-btn:hover, .rsv-btn:focus-visible { background: var(--rsv-gold); color: var(--rsv-cream); }
+.rsv-btn.rsv-solid { background: var(--rsv-gold); color: var(--rsv-cream); }
+.rsv-btn.rsv-solid:hover { background: var(--rsv-gold-dark); border-color: var(--rsv-gold-dark); }
+.rsv-btn:disabled { opacity: .55; cursor: default; }
+.rsv-form .rsv-btn.rsv-solid { width: 100%; padding: 13px 15px; font-size: 12.5px; margin-top: 4px; }
+.rsv-err { color: var(--rsv-warn); font-size: 14px; margin: 4px 0 10px; }
+.rsv-msg { margin: 0; font-family: "freight-neo-pro", Georgia, serif; font-size: 16px; line-height: 1.5; }
+.rsv-note { background: rgba(163,144,104,.12); padding: 10px 12px; margin-bottom: 14px; font-size: 15px; }
+.rsv-wait { color: var(--rsv-gold-dark); }
+.rsv-lbl { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--rsv-gold-dark); margin: 16px 0 8px; }
+.rsv-cal { display: flex; flex-wrap: wrap; gap: 8px; }
+.rsv-acts { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rsv-line); display: grid; gap: 8px; justify-items: start; }
+.rsv-link { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; font-size: 14px; color: var(--rsv-gold-dark); text-decoration: underline; text-underline-offset: 3px; text-align: left; }
+.rsv-link:disabled { opacity: .55; cursor: default; }
+.rsv-sent { font-size: 13px; color: var(--rsv-muted); margin-top: -4px; }
+.rsv-sent:empty { display: none; }
+.rsv-f > small.rsv-warnline { color: var(--rsv-warn); font-weight: 700; }
+.rsv-jump { display: none; margin: 0 0 18px; }
+.rsv-compact .rsv-head h3 { font-size: 18px; }
+
+/* ---------- event page ---------- */
+body.rsv-page { margin: 0; background: var(--rsv-cream); color: var(--rsv-ink); font-family: "avenir-next-lt-pro", "Avenir Next", Avenir, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+.rsv-wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+.rsv-top { background: var(--rsv-ink); }
+.rsv-top .rsv-wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 84px; }
+.rsv-logo { display: block; width: 118px; color: var(--rsv-cream); }
+.rsv-logo svg { display: block; width: 100%; height: auto; fill: currentColor; }
+.rsv-toplink { color: #c9b58c; font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
+.rsv-toplink:hover { color: var(--rsv-cream); }
+.rsv-goldbar { height: 4px; background: var(--rsv-gold); }
+.rsv-main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 48px; align-items: start; padding-top: 44px; padding-bottom: 64px; }
+.rsv-main.rsv-solo { grid-template-columns: minmax(0, 760px); }
+.rsv-banner { background: var(--rsv-ink); color: var(--rsv-cream); padding: 12px 16px; margin: 0 0 22px; font-size: 14px; font-weight: 700; letter-spacing: .04em; }
+.rsv-hero { margin: 0 0 26px; background: var(--rsv-card); border: 1px solid var(--rsv-line); display: flex; justify-content: center; }
+.rsv-hero img { display: block; max-width: 100%; max-height: 72vh; height: auto; object-fit: contain; }
+.rsv-eyebrow { color: var(--rsv-gold); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.rsv-info h1 { margin: 6px 0 14px; font-family: "freight-neo-pro", Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1.12; text-transform: uppercase; letter-spacing: .06em; }
+.rsv-meta { border-left: 3px solid var(--rsv-gold); padding: 2px 0 2px 14px; font-size: 13.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--rsv-gold-dark); line-height: 1.8; margin-bottom: 18px; }
+.rsv-text { font-family: "freight-neo-pro", Georgia, serif; font-size: 18px; line-height: 1.6; margin: 0 0 20px; white-space: pre-line; }
+.rsv-info > .rsv-cal { margin-bottom: 6px; }
+.rsv-share { margin-top: 18px; }
+.rsv-card { background: var(--rsv-card); border-top: 4px solid var(--rsv-gold); padding: 24px 24px 22px; position: sticky; top: 24px; }
+.rsv-foot { border-top: 1px solid var(--rsv-line); padding: 26px 0 40px; font-size: 14px; }
+.rsv-foot ul { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; }
+.rsv-foot li span { color: var(--rsv-muted); }
+.rsv-foot a { color: var(--rsv-gold-dark); text-underline-offset: 3px; }
+.rsv-fine { color: var(--rsv-muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; margin: 0; }
+@media (max-width: 860px) {
+  .rsv-wrap { padding: 0 18px; }
+  .rsv-top .rsv-wrap { min-height: 66px; }
+  .rsv-logo { width: 92px; }
+  .rsv-main { grid-template-columns: minmax(0, 1fr); gap: 30px; padding-top: 26px; }
+  .rsv-info h1 { font-size: 30px; }
+  .rsv-card { position: static; padding: 20px 18px; scroll-margin-top: 12px; }
+  .rsv-jump { display: inline-flex; }
+  .rsv-hero img { max-height: 60vh; }
+}
