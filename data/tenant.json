@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T01:01:11.518Z",
+  "updated": "2026-12-02T01:36:50.956Z",
   "intro": {
     "title": "Tenant Portal",
     "text": "Everything for The Reserve's tenants in one place: what's happening on campus, amenities, forms and who to contact."
@@ -34,6 +34,12 @@
       "link": "https://bellefield-officepark.com/wp-content/uploads/2026/07/July-Food-Truck-Schedule.pdf",
       "linkLabel": "Food truck schedule",
       "status": "approved",
+      "image": "",
+      "flyer": "",
+      "rsvp": false,
+      "cap": "",
+      "rsvpUntil": "",
+      "page": "https://thereservebellevue.github.io/web/events/food-trucks-2026-09-01/",
       "repeat": {
         "every": "week",
         "days": [
@@ -53,7 +59,13 @@
       "text": "Create your own enchanting miniature woodland garden under glass. Join us for a hands-on botanical workshop featuring natural moss and seasonal accents.\n\nComplimentary. All materials provided. RSVP Required- FULL",
       "link": "",
       "linkLabel": "",
-      "status": "approved"
+      "status": "approved",
+      "image": "https://thereservebellevue.github.io/web/assets/tenant/moss-cloche-mx5gg2dp.jpg",
+      "flyer": "",
+      "rsvp": true,
+      "cap": "",
+      "rsvpUntil": "",
+      "page": "https://thereservebellevue.github.io/web/events/holiday-moss-cloche-workshop-2026-12-02/"
     },
     {
       "id": "Tmx5f24v90e04",
@@ -65,7 +77,13 @@
       "text": "Specialty Holiday Coffee & Carolers\n\nTuesday, December 8 | Morning\nEnjoy a festive morning featuring handcrafted specialty beverages from Panama Coffee and the sounds of traditional holiday music as the Dickens Carolers make their way throughout The Reserve.\n\nComplimentary for our tenant community.",
       "link": "",
       "linkLabel": "",
-      "status": "approved"
+      "status": "approved",
+      "image": "https://thereservebellevue.github.io/web/assets/tenant/dickcenscarolers-mx5ge94b.png",
+      "flyer": "",
+      "rsvp": false,
+      "cap": "",
+      "rsvpUntil": "",
+      "page": "https://thereservebellevue.github.io/web/events/morning-specialty-coffee-and-carolers-2026-12-08/"
     }
   ],
   "amenities": [
@@ -243,5 +261,6 @@
     "introSeconds": 3,
     "override": "",
     "overrideUntil": ""
-  }
+  },
+  "api": "https://script.google.com/macros/s/AKfycbwnh5iOwiqSPOJurDvDSdHdhnYGu9wYrCC6tJkuQbdbjbjJoGe7oWKoR0w0E98ZxOWR2A/exec"
 }
