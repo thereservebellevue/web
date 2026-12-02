@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T16:08:56.542Z",
+  "updated": "2026-12-02T16:29:48.689Z",
   "intro": {
     "title": "Tenant Portal",
     "text": "Everything for The Reserve's tenants in one place: what's happening on campus, amenities, forms and who to contact."
@@ -104,7 +104,7 @@
       "end": "17:30",
       "location": "Dilettante cafe",
       "text": "Celebrate the season with an elegant afternoon of candlelight, live jazz featuring Stephanie Porter, wine and festive holiday sweets.\n\nEnjoy a special interactive holiday cookie-making workshop or simply stop by to enjoy the music and holiday cheer with your colleagues. Complimentary. RSVP required.",
-      "link": "",
+      "link": "https://thereservebellevue.github.io/web/assets/tenant/holiday-jazz-mx6btr4y.png",
       "linkLabel": "",
       "status": "approved",
       "image": "",
@@ -263,11 +263,18 @@
       "address": "1450 114th Ave SE, Ste 205 (Conifer Bldg), Bellevue, WA 98004"
     },
     {
-      "name": "Gabbie",
-      "role": "Waivers, equipment share, tenant news",
-      "phone": "",
+      "name": "Gabbie White, Tenant Services Coordinator",
+      "role": "Building Operations",
+      "phone": "425 289 4900",
       "email": "gwhite@talon-m.com",
-      "address": ""
+      "address": "1450 114th Ave SE. Ste 205 Bellevue, WA, 98004"
+    },
+    {
+      "name": "Emi McKittrick, Experience Director",
+      "role": "Tenant Experience",
+      "phone": "425 289 4900",
+      "email": "emckittrick@talon-m.com",
+      "address": "1450 114th Ave SE. Ste 205 Bellevue, WA, 98004"
     }
   ],
   "connect": {
