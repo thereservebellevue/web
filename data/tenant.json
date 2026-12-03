@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T20:12:49.549Z",
+  "updated": "2026-12-03T22:13:18.623Z",
   "intro": {
     "title": "Tenant Portal",
     "text": "Everything for The Reserve's tenants in one place: what's happening on campus, amenities, forms and who to contact."
@@ -265,11 +265,6 @@
     }
   ],
   "documents": [
-    {
-      "title": "Dilettante Mocha Cafe menu",
-      "note": "",
-      "url": "https://thereservebellevue.github.io/web/assets/tenant/dillettante-menu-july2021-mwj9401l.pdf"
-    },
     {
       "title": "Walking trail map",
       "note": "Printable",
