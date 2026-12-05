@@ -441,7 +441,7 @@
         <p class="intro">Every suite with a floorplan gets a branded one-page PDF (11 × 8.5 in) for the website's <b>Download PDF</b> link. It's made automatically when you save a suite. After you change contacts, building names or addresses, click <b>Remake all PDFs</b>, then <b>Publish</b>.</p>
         <div class="fontwarn" id="fontwarn" hidden></div>
         <div class="prog" id="prog" hidden><div id="prog-t"></div><div class="bar"><i id="prog-bar"></i></div></div>
-        <h3 class="sub">Contacts on every PDF <small>(up to 3, left to right)</small></h3>
+        <h3 class="sub">Contacts on every PDF <small>(up to 3, left to right; also the Leasing contacts on the Contacts page, after Publish)</small></h3>
         <form class="cgrid" id="f-contacts"></form>
         <div class="actions" style="justify-content:flex-start;margin-top:14px"><button class="btn" id="b-save-c" disabled>Save contacts</button></div>
       </section>
@@ -1019,7 +1019,7 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
   var $ = function (id) { return document.getElementById(id); };
   var state = { token: null, me: null, suites: [], buildings: [], status: {}, editing: null, publicBase: "", types: [], contacts: [] };
   var READY = "Reserve Ready Suite", CAMPUS = "Campus Availability";
-  var BACKEND_VERSION = "17";   // must match CONFIG.VERSION in Code.gs
+  var BACKEND_VERSION = "18";   // must match CONFIG.VERSION in Code.gs
   function PUBLIC_BASE() { return state.publicBase || "https://thereservebellevue.github.io/web/"; }
   var SKEY = "reserve-editor-session";
 
@@ -1698,7 +1698,7 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
     busy(b, true, "Saving…");
     api("savePdfSettings", { contacts: list }).then(function (j) {
       state.contacts = j.contacts; renderContacts();
-      toast("Contacts saved. Click “Remake all PDFs” to put them on the existing PDFs.");
+      toast("Contacts saved. Click “Remake all PDFs” to put them on the existing PDFs, then Publish to update the Contacts page.");
     }).catch(function (err) { toast(err.message, true); }).then(function () { busy(b, false); markContacts(); });
   });
 
@@ -1885,6 +1885,8 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
       { k: "text", l: "Description", t: "long", max: 800 },
       { k: "repeatDays", l: "Repeats every week on (optional)", t: "days" },
       { k: "repeatUntil", l: "Repeat until (optional)", t: "date", hint: "Leave blank to repeat with no end date." },
+      { k: "listAs", l: "On the Tenant Portal list, show it under", t: "choice", opts: [["auto", "Automatic"], ["upcoming", "Coming up"], ["weekly", "Every week"]],
+        hint: "Automatic: \u201cComing up\u201d if it ends within about a month (like gift wrapping on two Wednesdays and Thursdays), otherwise \u201cEvery week\u201d. Under \u201cComing up\u201d it shows once, at its next date, with its dates listed." },
       { k: "link", l: "Link or PDF (optional)", t: "link" }, { k: "linkLabel", l: "Link text", t: "text", max: 30, ph: "More info" },
       { k: "image", l: "Picture or flyer (optional)", t: "flyer" },
       { k: "rsvp", l: "Collect RSVPs (one-time events only)", t: "flag" },
@@ -2185,11 +2187,13 @@ var SIGNIN_HELP_EMAIL = "lindsey.huffman@cbre.com";
     if (key === "events") {                    // RSVP settings show when "Collect RSVPs" is on; RSVPs are for one-time events
       var rs = box.querySelector('[data-k="rsvp"]'), dep = box.querySelector('.dep[data-dep="rsvp"]'), days = box.querySelector('[data-t="days"]');
       var why = el("div", "hint"); rs.parentNode.appendChild(why);
+      var la = box.querySelector('[data-k="listAs"]'); if (la && !la.value) la.value = "auto";
       var syncRsvp = function () {
         var repeats = days && days.querySelectorAll("input:checked").length > 0;
         rs.disabled = repeats && !rs.checked;
         why.textContent = repeats ? (rs.checked ? "RSVPs only work for one-time events: turn off the weekly repeat or RSVPs before saving." : "RSVPs are for one-time events (this one repeats weekly).") : "";
         dep.hidden = !rs.checked;
+        if (la) la.parentNode.hidden = !repeats;
       };
       rs.addEventListener("change", syncRsvp); if (days) days.addEventListener("change", syncRsvp);
       days && days.querySelectorAll("button").forEach(function (x) { x.addEventListener("click", function () { setTimeout(syncRsvp, 0); }); });
