@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T19:52:16.733Z",
+  "updated": "2026-12-14T21:44:40.869Z",
   "intro": {
     "title": "Tenant Portal",
     "text": "Everything for The Reserve's tenants in one place: what's happening on campus, amenities, forms and who to contact."
@@ -105,7 +105,7 @@
       "end": "17:30",
       "location": "Dilettante cafe",
       "text": "Celebrate the season with an elegant late afternoon of candlelight, live jazz featuring the Stephanie Porter quartet, wine and festive holiday sweets.\n\nEnjoy a special interactive holiday cookie-making workshop or simply stop by to enjoy the music and holiday cheer with your colleagues. Complimentary. RSVP required.",
-      "link": "",
+      "link": "https://stephanieporter.com/",
       "linkLabel": "",
       "status": "approved",
       "image": "https://thereservebellevue.github.io/web/assets/tenant/holiday-jazz-mx6h4hyz.jpg",
@@ -191,10 +191,6 @@
         {
           "label": "Fitness Center waiver",
           "url": "https://thereservebellevue.github.io/web/assets/tenant/fitness-center-waiver-gc-bellefield-fill-mwj8dmzz.pdf"
-        },
-        {
-          "label": "Email Gabbie",
-          "url": "mailto:gwhite@talon-m.com"
         }
       ]
     },
