@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T22:13:18.623Z",
+  "updated": "2026-12-14T19:52:16.733Z",
   "intro": {
     "title": "Tenant Portal",
     "text": "Everything for The Reserve's tenants in one place: what's happening on campus, amenities, forms and who to contact."
@@ -55,7 +55,8 @@
           2,
           3
         ],
-        "until": "2027-01-08"
+        "until": "2027-01-08",
+        "list": "auto"
       }
     },
     {
@@ -103,15 +104,15 @@
       "start": "15:00",
       "end": "17:30",
       "location": "Dilettante cafe",
-      "text": "Celebrate the season with an elegant afternoon of candlelight, live jazz featuring Stephanie Porter, wine and festive holiday sweets.\n\nEnjoy a special interactive holiday cookie-making workshop or simply stop by to enjoy the music and holiday cheer with your colleagues. Complimentary. RSVP required.",
+      "text": "Celebrate the season with an elegant late afternoon of candlelight, live jazz featuring the Stephanie Porter quartet, wine and festive holiday sweets.\n\nEnjoy a special interactive holiday cookie-making workshop or simply stop by to enjoy the music and holiday cheer with your colleagues. Complimentary. RSVP required.",
       "link": "",
       "linkLabel": "",
       "status": "approved",
       "image": "https://thereservebellevue.github.io/web/assets/tenant/holiday-jazz-mx6h4hyz.jpg",
       "flyer": "",
       "rsvp": true,
-      "cap": 45,
-      "rsvpUntil": "2026-12-11",
+      "cap": "",
+      "rsvpUntil": "2026-12-16",
       "waitOnly": false,
       "page": "https://thereservebellevue.github.io/web/events/candlelight-jazz-and-holiday-sweets-2026-12-17/"
     },
@@ -139,7 +140,8 @@
           3,
           4
         ],
-        "until": "2026-12-17"
+        "until": "2026-12-17",
+        "list": "auto"
       }
     }
   ],
