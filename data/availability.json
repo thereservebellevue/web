@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T22:13:08.136Z",
+  "updated": "2026-12-14T19:52:08.995Z",
   "buildings": {
     "1": "Gateway 112",
     "2": "Primrose",
@@ -442,6 +442,26 @@
       "keyplan": "https://thereservebellevue.github.io/web/assets/floorplans/keyplan-suite100reserve-mwvekmxs.png",
       "north": "89",
       "matterport": ""
+    }
+  ],
+  "brokers": [
+    {
+      "name": "Tim Owens",
+      "title": "Senior Vice President",
+      "email": "Tim.Owens@cbre.com",
+      "phone": "+1 425 462 6913"
+    },
+    {
+      "name": "Lennon Atteberry",
+      "title": "Senior Vice President",
+      "email": "Lennon.Atteberry@cbre.com",
+      "phone": "+1 425 462 6991"
+    },
+    {
+      "name": "Julia Hozack",
+      "title": "Associate",
+      "email": "julia.hozack@cbre.com",
+      "phone": "+1 206 992 8854"
     }
   ]
 }
